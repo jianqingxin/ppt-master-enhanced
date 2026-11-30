@@ -204,6 +204,53 @@ class SlotEditorAndUpgradesTests(unittest.TestCase):
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
 
+    def test_live_watch_start_and_shutdown_headless(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project_dir = Path(tmp) / "demo_project"
+            (project_dir / "svg_output").mkdir(parents=True)
+            (project_dir / "svg_output" / "01_cover.svg").write_text(
+                SAMPLE_SLIDE_SVG, encoding="utf-8",
+            )
+            start_proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS_DIR / "live_watch.py"),
+                    str(project_dir),
+                    "--no-browser",
+                    "--json",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            try:
+                self.assertEqual(start_proc.returncode, 0, start_proc.stderr + start_proc.stdout)
+                payload = json.loads(start_proc.stdout)
+                self.assertEqual(payload["schema"], "ppt-master.live-watch.v1")
+                self.assertTrue(payload["url"].startswith("http://127.0.0.1:"))
+                self.assertFalse(payload["window_opened"])
+            finally:
+                stop_proc = subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPTS_DIR / "live_watch.py"),
+                        str(project_dir),
+                        "--shutdown",
+                    ],
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(stop_proc.returncode, 0, stop_proc.stderr + stop_proc.stdout)
+
+    def test_prompt_refinement_gate_reference_exists(self) -> None:
+        skill_root = SCRIPTS_DIR.parent
+        gate_doc = skill_root / "references" / "prompt-refinement-gate.md"
+        self.assertTrue(gate_doc.is_file())
+        skill_md = (skill_root / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("references/prompt-refinement-gate.md", skill_md)
+        self.assertIn("scripts/live_watch.py", skill_md)
+
 
 if __name__ == "__main__":
     unittest.main()

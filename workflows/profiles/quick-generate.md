@@ -6,7 +6,7 @@ description: One-pass Generate profile for agent-decided preparation, direct SVG
 
 > Generate-PPTX profile, not a top-level route: the current main agent completes one uninterrupted run without a Strategist/confirmation handoff or a resumable design record. It removes interaction and traceability, not the facts, resources, or authoring capabilities the deck needs.
 
-**Trigger**: the user explicitly requests quick/fast generation, asks to skip strategy/confirmation, or directs the agent to proceed to SVG and export. Page count alone never activates or blocks it.
+**Trigger**: only activate Quick when the user explicitly requests fast/skip-confirmation generation (e.g., `"直接生成"` / `"跳过确认"` / `"quick mode"`). For ordinary requests — even concise prompts like `"展示一下"` or `"帮我做个PPT"` — **always** run [`prompt-refinement-gate.md`](../../references/prompt-refinement-gate.md) first so the prompt, single-template strategy, style, fonts, colors, and motion are refined and confirmed before authoring. When Quick *is* explicitly triggered, still launch `python3 ${SKILL_DIR}/scripts/live_watch.py <project_path>` before `01_*.svg` unless `--no-preview` is requested so the user can watch live and interrupt early. Page count alone never activates or blocks Quick.
 
 **Hard rule — Quick paths**: expand every linked or abbreviated package path from the entry-time `SKILL_DIR` anchor inside each tool call; never change CWD or inherit a prior working directory.
 

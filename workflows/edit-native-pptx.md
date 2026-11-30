@@ -55,10 +55,11 @@ python3 skills/ppt-master/scripts/pptx_to_svg.py "<source.pptx>" -o "projects/<s
 
 ## 4. Plan the Output Deck
 
-**Blind Story First & Execution Budget (Recommended for template filling)**:
-1. **Narrative before template**: Draft each target slide's concrete claim, audience takeaway, and supporting evidence from user material *before* matching source slides so template aesthetics never distort content logic. Lock total output page count up front; avoid reusing the same source slide more than **2 consecutive times** in body sections, and retain source cover/ending roles when present.
-2. **Batch cadence**: Edit, dry-run measure, and validate slides in batches of **3–5 pages** rather than round-tripping per slide.
-3. **Adapt content to emphasis first**: Match new content to existing highlighted cards/accent blocks before swapping template fills or geometry; only add/remove components when the source structure cannot hold the message.
+**Blind Story First, One-Template Discipline & Advisory Pushback**:
+1. **Single-template anchor & pushback**: Use **one** primary template as the structural skeleton (never stitch multiple clash-prone templates). If the user's chosen template clashes noticeably with the topic, audience, or density, politely point out the mismatch and suggest a better option before committing.
+2. **Narrative & Refined Prompt Brief before editing**: Draft each target slide's concrete claim and present the refined brief (plus content-to-slide mapping, style/color/font consistency, and motion choices) for explicit user approval **before** modifying any SVG — selecting a template never bypasses confirmation.
+3. **Batch cadence & live visibility**: Lock total output page count up front; avoid reusing the same source slide more than **2 consecutive times** in body sections; edit and validate in batches of **3–5 pages** while keeping live preview available (`scripts/live_watch.py`).
+4. **Adapt content to emphasis first**: Match new content to existing highlighted cards/accent blocks before swapping template fills or geometry; only add/remove components when the source structure cannot hold the message.
 
 **Defaults (may override when the user fixes the mapping, asks to preserve order, or asks for new pages)**: treat the roster as a slide library, not an outline — a source page's layout encodes a rhetorical shape (hero statement, lead-then-detail, comparison, progression, metric row, dense explanation), so match each message to a page whose structure expresses the same logic and drop content or the page rather than force a fit; the target story controls order, so source slides may move, drop, or repeat; the source deck is the skeleton — most output pages keep a source structure, sub-content recombines freely, and new pages appear where the story needs them.
 

@@ -19,6 +19,7 @@ Route selection authority for PPT Master. Select exactly one top-level route, th
 | Missing prerequisite | State it and stop that route; do not invent an alternative |
 | Ambiguous existing-deck request | Ask one discriminator question only when needed: regenerate the visible design (Generate), or preserve the native deck and edit it (Edit Native PPTX)? |
 | Explicit user override | Honor explicit route instructions only when the route preconditions are satisfied |
+| Pre-generation Prompt Refinement Gate | For every new/redesigned/template-backed deck, apply [`references/prompt-refinement-gate.md`](../references/prompt-refinement-gate.md) first: clarify missing style/color/font/motion/template choices, keep **at most one primary template** (push back if mismatched), obtain explicit approval on the refined brief before authoring, launch `scripts/live_watch.py` before Slide 1, and run the 2-slide pilot check unless the user explicitly opts out |
 
 **Forbidden — route-choice menus**: do not present multiple implementation paths when the request already matches one row in §2; ordinary design choices remain at the selected route's confirmation gate.
 
