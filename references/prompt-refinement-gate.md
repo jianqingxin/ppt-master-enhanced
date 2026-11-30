@@ -21,6 +21,9 @@ Infer whatever is already clear from the user's message or attachments, propose 
    - Does the user want free design or a reference template?
    - **One-Template & One-Mechanism Rule**: Select **at most ONE primary template AND at most ONE signature visual gimmick/mechanism per deck** (for example, do **not** combine an orbital wheel TOC + hanging spotlight scrolls + side drawer tabs + arched silhouettes + staggered kinetic finale inside the same deck, even on a unified background). Let **one** chosen mechanism anchor the deck's visual identity while all other slides rely on restrained, airy typography and photography variations — never a showcase medley of 4–5 unrelated tricks.
    - **Active Advisory Pushback (Required)**: If a user-picked template or style clashes with the topic, audience, or content density (e.g., neon multi-photo carousel for a formal 5-minute academic/heritage report, or cluttered dark grids for an airy cultural story), **politely push back**, explain the exact mismatch, and recommend a better-fitting alternative.
+6. **Image Model & Quality Tier Selection**:
+   - **Image model**: default to **`Gemini 4 Argon`** (host-native `image-generator`), while allowing the user to explicitly pick an alternate configured model or `No AI images` (real user photos / pure vector only). Never hunt for third-party image APIs unless the user explicitly selects one.
+   - **Quality / speed tier**: offer a clear tier choice before generating — **`Pro` (高精展陈级，默认推荐，细节与光影最优)** / **`Balanced` (均衡标准级，速度与画质平衡)** / **`Fast` (极速轻量级，快速出图省额度)** — and map the chosen tier to both prompt craft and subagent execution model (`pro` / `inherit` / `flash`).
 
 ### Step 0.2 — Present the Refined Prompt Brief for Explicit Approval
 Synthesize the user's input + confirmed preferences (including any selected template) into a clear, readable **《优化后制作指令单 / Refined Prompt Brief》**:
@@ -39,9 +42,10 @@ Synthesize the user's input + confirmed preferences (including any selected temp
 
 When a deck requires AI-generated imagery:
 
-1. **Locked Image Engine (`Gemini 4 Argon` / Host-Native Only)**:
-   - Use **Gemini 4 Argon** (via the host's native `image-generator` capability) as the **sole** image generation engine.
-   - **Forbidden**: Do **not** search for, probe, recommend, or switch to third-party/external image-generation APIs or alternative models (`image_gen.py --manifest` external backends, DALL-E, Flux, Midjourney, etc.) unless the user explicitly asks to switch away from Gemini 4 Argon.
+1. **Selectable Image Engine & Quality Tier (Default: `Gemini 4 Argon` + `Pro`)**:
+   - Present the image model (`Gemini 4 Argon` [default], user-specified alternative, or `none`) and quality tier (`Pro` / `Balanced` / `Fast`) during Phase 0 clarification and record both in the Refined Prompt Brief.
+   - When `Gemini 4 Argon` is active (default), route exclusively through the host's native `image-generator` capability; **never** search for, probe, or silently switch to third-party image APIs or external models (`DALL-E`, `Flux`, `Midjourney`, etc.) unless the user explicitly chooses one.
+   - Map the user's chosen tier consistently: `Pro` → high-precision editorial brief (`Model="pro"` or highest host quality), `Balanced` → standard brief (`Model="inherit"`), `Fast` → lightweight rapid pass (`Model="flash"`).
 2. **Visual Preview & User Selection Gate (⛔ BLOCKING before SVG placement)**:
    - Immediately after generating candidate images, **present them visually to the user first** (e.g., via an embedded preview gallery/artifact or direct image display, labeled clearly with slide number & role) and wait for the user to **select, keep, or request regeneration** of specific images.
    - **Never** embed unreviewed generated images straight into slides without user confirmation (unless the user explicitly opted out).

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import socket
 import subprocess
 import sys
 import tempfile
@@ -205,6 +206,10 @@ class SlotEditorAndUpgradesTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
 
     def test_live_watch_start_and_shutdown_headless(self) -> None:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            sock.bind(("127.0.0.1", 0))
+            free_port = sock.getsockname()[1]
+
         with tempfile.TemporaryDirectory() as tmp:
             project_dir = Path(tmp) / "demo_project"
             (project_dir / "svg_output").mkdir(parents=True)
@@ -216,6 +221,8 @@ class SlotEditorAndUpgradesTests(unittest.TestCase):
                     sys.executable,
                     str(SCRIPTS_DIR / "live_watch.py"),
                     str(project_dir),
+                    "--port",
+                    str(free_port),
                     "--no-browser",
                     "--json",
                 ],
@@ -227,7 +234,7 @@ class SlotEditorAndUpgradesTests(unittest.TestCase):
                 self.assertEqual(start_proc.returncode, 0, start_proc.stderr + start_proc.stdout)
                 payload = json.loads(start_proc.stdout)
                 self.assertEqual(payload["schema"], "ppt-master.live-watch.v1")
-                self.assertTrue(payload["url"].startswith("http://127.0.0.1:"))
+                self.assertEqual(payload["url"], f"http://127.0.0.1:{free_port}")
                 self.assertFalse(payload["window_opened"])
             finally:
                 stop_proc = subprocess.run(
@@ -249,6 +256,9 @@ class SlotEditorAndUpgradesTests(unittest.TestCase):
         self.assertTrue(gate_doc.is_file())
         gate_text = gate_doc.read_text(encoding="utf-8")
         self.assertIn("Gemini 4 Argon", gate_text)
+        self.assertIn("Pro", gate_text)
+        self.assertIn("Balanced", gate_text)
+        self.assertIn("Fast", gate_text)
         self.assertIn("Visual Preview & User Selection Gate", gate_text)
         self.assertIn("humanizer-zh", gate_text)
         skill_md = (skill_root / "SKILL.md").read_text(encoding="utf-8")
