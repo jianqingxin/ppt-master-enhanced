@@ -17,16 +17,16 @@ Infer whatever is already clear from the user's message or attachments, propose 
 2. **Visual World & Style**: What single visual mood fits best (e.g., New-Chinese Xuan-paper, clean editorial, dark tech, warm lifestyle)? Lock **one unified canvas polarity** for all body slides.
 3. **Color & Typography Direction**: Primary/accent palette and display × body typeface pairing.
 4. **Motion & Delivery**: Static / subtle Fade / smooth Morph / per-slide animations / speaker notes & narration video.
-5. **Template Strategy (One-Template Anchor)**:
+5. **Template & Visual Mechanism Strategy (One-Template + One-Signature-Mechanism Rule)**:
    - Does the user want free design or a reference template?
-   - **One-Template Rule**: Select **at most ONE primary template** as the structural/rhythm anchor — never stitch 4–6 heterogeneous templates together (which causes severe visual fragmentation). Borrow only its high-level skeleton and pacing; keep **100% of copy and imagery original** to the user's topic.
+   - **One-Template & One-Mechanism Rule**: Select **at most ONE primary template AND at most ONE signature visual gimmick/mechanism per deck** (for example, do **not** combine an orbital wheel TOC + hanging spotlight scrolls + side drawer tabs + arched silhouettes + staggered kinetic finale inside the same deck, even on a unified background). Let **one** chosen mechanism anchor the deck's visual identity while all other slides rely on restrained, airy typography and photography variations — never a showcase medley of 4–5 unrelated tricks.
    - **Active Advisory Pushback (Required)**: If a user-picked template or style clashes with the topic, audience, or content density (e.g., neon multi-photo carousel for a formal 5-minute academic/heritage report, or cluttered dark grids for an airy cultural story), **politely push back**, explain the exact mismatch, and recommend a better-fitting alternative.
 
 ### Step 0.2 — Present the Refined Prompt Brief for Explicit Approval
 Synthesize the user's input + confirmed preferences (including any selected template) into a clear, readable **《优化后制作指令单 / Refined Prompt Brief》**:
 
 - **Theme & Audience Contract**: topic, target outcome, slide count, duration.
-- **Locked Visual World**: one unified body background color, 3–4 coordinated palette roles, title/body fonts, cross-page motif.
+- **Locked Visual World & Single Signature Mechanism**: one unified body background color, 3–4 coordinated palette roles, title/body fonts, and **explicitly naming the single visual mechanism/motif used across the whole deck** (strictly ≤ 1 signature gimmick; no medley of multiple reference templates).
 - **Template Usage Boundary** (when a template is chosen): which single template anchors the skeleton, what layout rhythm is borrowed, what visual elements are translated to match the locked palette, and confirmation that all text/images remain original.
 - **Motion & Notes Plan**: transition style, animation scope, speaker notes yes/no.
 - **Page-by-Page Blueprint**: 1-line headline + visual focus + concrete `Anti-pattern` per slide.

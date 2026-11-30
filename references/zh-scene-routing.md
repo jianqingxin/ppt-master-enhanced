@@ -49,10 +49,10 @@ In `design_spec.md §IX` (or transient Quick briefs), attach a concrete page-spe
 - *Cultural meaning slide*: `Anti-pattern: no left-accent-bar rounded cards; no centered 3-box stacked diagram.`
 - *Action slide*: `Anti-pattern: no equal-height 3-card row; no "立刻能做：" robotic labels.`
 
-### 2.4 Learning Format from Local Reference Templates (Never Copy Content/Images or Mix Styles)
-When the workspace contains curated design templates or preview libraries (for example creative cover cutouts, curved/orbital TOCs, spotlight galleries, diagonal split panels, drawer-style tabs, or staggered typography endings):
-- **Study the structural format only ("骨异而神一")**: absorb spatial tension, curved/diagonal motion, focal contrast, asymmetric whitespace, and display-type scale variation.
-- **Translate every borrowed format into ONE locked visual world**: never import a reference template's foreign dark/light background flips, mismatched color temperatures, unrelated language watermarks (e.g., English `REALITY` inside a Chinese heritage deck), or alien UI chrome. Keep all body slides on one cohesive canvas polarity (e.g., unified warm rice-paper field across P02–P07) with dark/full-bleed framing reserved for deliberate cover/closing bookends so the deck reads as one continuous volume instead of stitched templates.
+### 2.4 Learning Format from Local Reference Templates (One Mechanism Only — Never Medley-Mix)
+When the workspace contains curated design templates or preview libraries (for example creative cover cutouts, curved/orbital TOCs, spotlight galleries, diagonal split panels, drawer-style tabs, or arched silhouettes):
+- **Strictly ONE signature mechanism per deck**: never pile 3–5 different creative template tricks (e.g., orbital TOC + hanging scrolls + side drawer slips + arched horizon + staggered finale) into one presentation — even with unified colors, mixing distinct visual devices feels like a stitched showcase rather than one authored work. Pick **one** primary reference format/mechanism at most; keep every other page in clean, restrained, open editorial variations of the same visual grammar.
+- **Translate into ONE locked visual world ("骨异而神一")**: never import a reference template's foreign dark/light background flips, mismatched color temperatures, unrelated language watermarks, or alien UI chrome. Keep all body slides on one cohesive canvas polarity with dark/full-bleed framing reserved for deliberate cover/closing bookends.
 - **Keep 100% original content and imagery**: re-author every page natively in SVG for the current deck's subject and visual assets.
 
 ---
