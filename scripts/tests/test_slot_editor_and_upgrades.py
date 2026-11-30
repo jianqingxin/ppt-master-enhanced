@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Regression and unit tests for slot_editor.py, --full-output, and residue checks."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from slot_editor import (  # noqa: E402
+    SlotEditorError,
+    detect_svg_residue,
+    extract_outline,
+    set_text_slots,
+)
+
+
+SAMPLE_SLIDE_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <g data-pptx-layer="master" data-pptx-source-ref="master:title_bg">
+    <text id="master_brand" x="60" y="40" font-family="Arial" font-size="14" fill="#666666">ACME CORP</text>
+  </g>
+  <g data-pptx-source-proxy="native-restore">
+    <text id="proxy_label" x="900" y="40" font-family="Arial" font-size="14" fill="#666666">SmartArt Proxy</text>
+  </g>
+  <g data-pptx-bounds="60 70 1160 60">
+    <text id="slide_title" x="60" y="110" font-family="Microsoft YaHei" font-size="36" font-weight="bold" fill="#1A1A2E">
+      <tspan x="60" y="110" font-family="Microsoft YaHei" font-size="36" font-weight="bold" fill="#1A1A2E">Quarterly </tspan>
+      <tspan font-size="36" fill="#C00000">Trailing Split</tspan>
+    </text>
+  </g>
+  <g data-pptx-bounds="600 200 500 120">
+    <text id="card_right_title" x="600" y="232" font-family="Microsoft YaHei" font-size="24" fill="#1A1A2E">Placeholder Title</text>
+  </g>
+  <g data-pptx-bounds="60 200 480 120">
+    <text id="card_left_title" x="60" y="232" font-family="Microsoft YaHei" font-size="24" fill="#1A1A2E">Placeholder Title</text>
+  </g>
+  <g data-pptx-bounds="60 340 480 90">
+    <text id="card_left_body" x="60" y="366" data-pptx-text-model="paragraphs" font-family="Microsoft YaHei" font-size="18" fill="#333333">
+      <tspan font-family="Microsoft YaHei" font-size="18" fill="#333333">Original paragraph one</tspan>
+      <tspan font-family="Microsoft YaHei" font-size="18" fill="#333333">Original paragraph two</tspan>
+    </text>
+  </g>
+  <g data-pptx-bounds="60 660 200 30">
+    <text id="footer_year" x="60" y="680" font-family="Arial" font-size="14" fill="#888888">2026</text>
+  </g>
+</svg>
+"""
+
+
+class SlotEditorAndUpgradesTests(unittest.TestCase):
+    def test_outline_reading_order_duplicates_and_readonly_filter(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            svg_path = Path(tmp) / "slide_01.svg"
+            svg_path.write_text(SAMPLE_SLIDE_SVG, encoding="utf-8")
+
+            _, records = extract_outline(svg_path, include_readonly=False)
+            ids = [r.element_id for r in records]
+            # Master layer and proxy text must be excluded by default.
+            self.assertNotIn("master_brand", ids)
+            self.assertNotIn("proxy_label", ids)
+            # Reading order: top title -> left card -> right card -> left body -> footer.
+            self.assertEqual(
+                ids,
+                [
+                    "slide_title",
+                    "card_left_title",
+                    "card_right_title",
+                    "card_left_body",
+                    "footer_year",
+                ],
+            )
+            by_id = {r.element_id: r for r in records}
+            self.assertTrue(by_id["card_left_title"].is_duplicate)
+            self.assertTrue(by_id["card_right_title"].is_duplicate)
+            self.assertFalse(by_id["slide_title"].is_duplicate)
+            # Left column slots share a column group distinct from right column.
+            self.assertEqual(by_id["card_left_title"].column_group, by_id["card_left_body"].column_group)
+            self.assertNotEqual(by_id["card_left_title"].column_group, by_id["card_right_title"].column_group)
+
+    def test_set_text_dry_run_overflow_and_clean_apply(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            svg_path = Path(tmp) / "slide_01.svg"
+            svg_path.write_text(SAMPLE_SLIDE_SVG, encoding="utf-8")
+            before_bytes = svg_path.read_bytes()
+
+            # Dry run detects overflow without modifying the file.
+            long_copy = "这是一段非常非常长的测试文案用于验证文本框容量预估是否能够稳定检测垂直与水平溢出。" * 8
+            dry_report = set_text_slots(
+                svg_path,
+                {"card_left_body": long_copy},
+                dry_run=True,
+            )
+            self.assertTrue(dry_report["dry_run"])
+            self.assertEqual(dry_report["status"], "overflow")
+            self.assertEqual(dry_report["overflow_count"], 1)
+            self.assertEqual(svg_path.read_bytes(), before_bytes)
+
+            # Real write preserves first-run style, drops stale trailing tspan, and deletes null slot.
+            apply_report = set_text_slots(
+                svg_path,
+                {
+                    "slide_title": "Q4 Operating Review",
+                    "card_left_body": ["First revised line", "Second revised line"],
+                    "card_right_title": None,
+                },
+                dry_run=False,
+            )
+            self.assertEqual(apply_report["status"], "ok")
+            self.assertEqual(apply_report["edited_count"], 3)
+
+            updated_root = ET.fromstring(svg_path.read_text(encoding="utf-8"))
+            title_el = next(el for el in updated_root.iter() if el.get("id") == "slide_title")
+            title_tspans = [c for c in title_el if c.tag.endswith("tspan")]
+            self.assertEqual(len(title_tspans), 1)
+            self.assertEqual(title_tspans[0].text, "Q4 Operating Review")
+            self.assertEqual(title_tspans[0].get("fill"), "#1A1A2E")
+            self.assertEqual(title_tspans[0].get("font-weight"), "bold")
+            self.assertNotIn("Trailing Split", "".join(title_el.itertext()))
+
+            body_el = next(el for el in updated_root.iter() if el.get("id") == "card_left_body")
+            body_tspans = [c for c in body_el if c.tag.endswith("tspan")]
+            self.assertEqual([t.text for t in body_tspans], ["First revised line", "Second revised line"])
+            self.assertEqual(body_tspans[0].get("font-size"), "18")
+
+            all_ids = {el.get("id") for el in updated_root.iter() if el.get("id")}
+            self.assertNotIn("card_right_title", all_ids)
+
+    def test_set_text_fail_closed_guards(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            svg_path = Path(tmp) / "slide_01.svg"
+            svg_path.write_text(SAMPLE_SLIDE_SVG, encoding="utf-8")
+
+            with self.assertRaises(SlotEditorError):
+                set_text_slots(svg_path, {"nonexistent_id": "Hello"})
+
+            with self.assertRaises(SlotEditorError):
+                set_text_slots(svg_path, {"master_brand": "Hacked"})
+
+            with self.assertRaises(SlotEditorError):
+                set_text_slots(svg_path, {"proxy_label": "Hacked"})
+
+    def test_residue_detection_on_passthrough_vs_edited_slide(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base_svg = Path(tmp) / "base.svg"
+            edited_svg = Path(tmp) / "edited.svg"
+            base_svg.write_text(SAMPLE_SLIDE_SVG, encoding="utf-8")
+            edited_svg.write_text(SAMPLE_SLIDE_SVG, encoding="utf-8")
+
+            # Unedited page -> 0 residue warnings.
+            unchanged_report = detect_svg_residue(edited_svg, base_svg)
+            self.assertFalse(unchanged_report["page_edited"])
+            self.assertEqual(unchanged_report["residue_count"], 0)
+
+            # Edit only the title -> remaining placeholders are flagged as residue.
+            set_text_slots(edited_svg, {"slide_title": "Brand New Title"})
+            edited_report = detect_svg_residue(edited_svg, base_svg)
+            self.assertTrue(edited_report["page_edited"])
+            self.assertEqual(edited_report["changed_slots"], 1)
+            residue_by_id = {item["id"]: item for item in edited_report["residues"]}
+            self.assertIn("card_left_title", residue_by_id)
+            self.assertEqual(residue_by_id["card_left_title"]["classification"], "likely_placeholder")
+            self.assertIn("footer_year", residue_by_id)
+            self.assertEqual(residue_by_id["footer_year"]["classification"], "likely_fixed_chrome")
+
+    def test_svg_quality_checker_full_output_compact_stdout(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            svg_path = Path(tmp) / "01_slide.svg"
+            svg_path.write_text(SAMPLE_SLIDE_SVG, encoding="utf-8")
+            report_path = Path(tmp) / "full_diag.json"
+
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(SCRIPTS_DIR / "svg_quality_checker.py"),
+                    str(svg_path),
+                    "--full-output",
+                    str(report_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertIn("[COMPACT-DIAGNOSTICS]", proc.stdout)
+            self.assertIn("[REPORT] Full diagnostics written to:", proc.stdout)
+            self.assertTrue(report_path.is_file())
+            payload = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertEqual(payload["schema"], "ppt-master.svg-quality-report.v1")
+            self.assertEqual(len(payload["files"]), 1)
+
+    def test_attribution_guard_passes(self) -> None:
+        proc = subprocess.run(
+            [sys.executable, str(SCRIPTS_DIR / "attribution_guard.py")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
