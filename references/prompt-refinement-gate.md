@@ -61,6 +61,9 @@ Before finalizing slide headlines, body copy, and speaker notes on Chinese decks
 Before authoring `01_*.svg`, start the live preview server and launch a compact floating browser window so the user can watch every slide appear in real time and interrupt immediately if anything looks off:
 
 ```bash
+# In agent shells / Windows (run as a persistent daemon task so Job Objects do not kill the server):
+python3 "${SKILL_DIR}/scripts/live_watch.py" "<project_path>" --foreground --width 1080 --height 700
+# In standalone interactive terminals:
 python3 "${SKILL_DIR}/scripts/live_watch.py" "<project_path>" --width 1080 --height 700
 ```
 

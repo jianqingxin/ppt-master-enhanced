@@ -197,6 +197,48 @@ def shutdown_live_watch(project_dir: Path) -> int:
     return proc.returncode
 
 
+def run_foreground_watch(
+    project_dir: Path,
+    *,
+    port: Optional[int] = None,
+    width: int = 1080,
+    height: int = 700,
+    open_window: bool = True,
+) -> int:
+    """Run svg_editor in foreground (ideal for agent IsDaemon=true tasks on Windows)."""
+    project = project_dir.resolve()
+    (project / "svg_output").mkdir(parents=True, exist_ok=True)
+    server_script = _SCRIPTS_DIR / "svg_editor" / "server.py"
+    if not server_script.is_file():
+        raise FileNotFoundError(f"svg_editor server not found: {server_script}")
+
+    chosen_port = port if port is not None else 6060
+    cmd = [
+        sys.executable,
+        str(server_script),
+        str(project),
+        "--live",
+        "--port",
+        str(chosen_port),
+        "--no-browser",
+    ]
+    proc = subprocess.Popen(cmd)
+    url = f"http://127.0.0.1:{chosen_port}"
+    # Wait briefly until server answers before popping the floating window.
+    import time, urllib.request  # noqa: PLC0415
+    for _ in range(40):
+        if proc.poll() is not None:
+            return proc.returncode or 1
+        try:
+            with urllib.request.urlopen(url, timeout=0.5):
+                break
+        except Exception:
+            time.sleep(0.25)
+    if open_window:
+        launch_compact_window(url, width=width, height=height)
+    return proc.wait()
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Launch PPT Master's live preview in a compact floating window.",
@@ -206,6 +248,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--width", type=int, default=1080, help="Floating window width (px)")
     parser.add_argument("--height", type=int, default=700, help="Floating window height (px)")
     parser.add_argument("--no-browser", action="store_true", help="Start server without opening a window")
+    parser.add_argument(
+        "--foreground",
+        action="store_true",
+        help="Keep server attached in foreground (recommended for Windows/agent daemon runners)",
+    )
     parser.add_argument("--shutdown", action="store_true", help="Stop running preview server")
     parser.add_argument("--json", action="store_true", help="Print JSON output")
     return parser
@@ -219,6 +266,19 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.shutdown:
         return shutdown_live_watch(project_dir)
+
+    if args.foreground:
+        try:
+            return run_foreground_watch(
+                project_dir,
+                port=args.port,
+                width=args.width,
+                height=args.height,
+                open_window=not args.no_browser,
+            )
+        except Exception as exc:
+            print(f"[ERROR] {exc}", file=sys.stderr)
+            return 1
 
     try:
         info = start_live_watch(
