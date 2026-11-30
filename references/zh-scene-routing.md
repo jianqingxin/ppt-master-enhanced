@@ -1,10 +1,10 @@
-# Chinese Scene Routing, Quantitative Layout Floor & Repair Stop-Loss
+# Chinese Scene Routing, De-AI Typography, Anti-Monotony Layout & Repair Stop-Loss
 
 Optional precision-enhancement reference for PPT Master. It **augments** (never replaces) PPT Master's orthogonal `mode × visual_style × consumption_mode` architecture, native SVG expression range, `Fact IDs` provenance, and round-trip preservation.
 
 Load this reference when:
-- Planning Chinese business, government, academic, K-12 education, equity research, brand, or commercial pitch decks; or
-- Enforcing quantitative anti-AI-pattern layout discipline and repair stop-loss budgets during generation or template editing.
+- Planning Chinese business, government, academic, K-12 education, equity research, cultural/heritage, brand, or commercial pitch decks; or
+- Enforcing de-AI copywriting, anti-monotony editorial/visual composition, and repair stop-loss budgets during generation or template editing.
 
 ---
 
@@ -20,42 +20,39 @@ Resolve at most **one** scenario row when the user's domain clearly matches a sp
 | **K-12 Courseware (教学课件)** | Learner-centered, problem-driven | Primary/secondary new lessons, review classes, exercise explanations, micro-lessons | **K-12 only**; university & enterprise training route to `General` | `instructional` / `soft-rounded` or `chalkboard` / `presentation` |
 | **Investment Research (投资分析)** | Rigorous, traceable evidence, transparent assumptions | Industry research, company deep dives, IC memos, broker reports, IPO roadshows, buy-side DD, valuations | Excludes generic marketing pitches; pairs strictly with `Fact IDs` | `pyramid` / `data-journalism` or `editorial` / `text` |
 | **Red-Gold Government (红金政务风)** | Solemn, ceremonial, Chinese-first | Government/SOE briefings, party lessons, commendation ceremonies, policy outreach | Formal public-sector & ceremonial governance | `briefing` or `pyramid` / `editorial` (red-gold anchors) / `balanced` |
-| **Brand Story (品牌故事)** | Narrative arc, generous whitespace, photography-led | Brand books, visual identity proposals, concept pitches, lifestyle/consumer storytelling | Brand identity & creative concept proposals route here, not Commercial Pitch | `narrative` / `photo-editorial` or `editorial` / `presentation` |
+| **Brand & Culture Story (品牌/文化故事)** | Narrative arc, vast whitespace, photography or ink-wash led | Brand books, traditional culture / heritage decks, visual identity proposals, lifestyle storytelling | Brand identity, heritage, and creative concept decks route here, not Commercial Pitch | `narrative` / `ink-wash` or `photo-editorial` or `editorial` / `presentation` |
 | **Commercial Pitch (商业提案)** | Dramatic, high-value-density, proof-driven | Sales proposals, marketing plans, BPs, fundraising roadshows, product launches | Split first into **Persuasion** (`pyramid`/`narrative`) vs **Launch/Keynote** (`showcase`) | `narrative` or `showcase` / `dark-tech` or `photo-editorial` / `presentation` |
 
 ---
 
-## 2. Quantitative Anti-AI-Pattern Floor
+## 2. De-AI Typography & Anti-Monotony Composition
 
-Apply these measurable layout baselines unless an installed template or explicit user spec overrides them:
+### 2.1 Anti-Monotony Layout (Breaking Uniform Lines & Boxed Cards)
+Mechanical grids and identical header lines are the fastest way to make a deck look machine-generated. Enforce these structural rules unless a locked template mandates otherwise:
+1. **No Copy-Pasted Top Header Rule**: **Never** repeat the same full-width `1–2 px` horizontal header underline on every slide. Vary header architecture across pages: full-bleed color field split, borderless generous whitespace, vertical Chinese title column, oversized watermark numeral, partial asymmetrical accent line, or image-edge anchor.
+2. **Ban Classic AI Box-Clichés**:
+   - **Strictly forbidden**: tinted rounded cards with an `6–8 px` colored vertical bar glued to the left edge (`left-accent-bar rounded card`), uniform 3-row stacked rounded rectangles, or capsule pills repeated mechanically on every bullet.
+   - **Default to open composition**: organize content via **vast whitespace**, **full-bleed Page Fields** (asymmetric color blocks slicing the canvas), **break-the-grid overlaps** (a photo or quote block deliberately crossing a color boundary), **stepped diagonal/staggered rhythms**, or **organic irregular brush/ink `<path>` strokes** (for `ink-wash` / cultural themes) instead of uniform straight rules.
+3. **Spacing Hierarchy (8 px Grid)**: Maintain strict separation `paragraph_gap < intra_zone_title_gap (T) < inter_zone_gap (G)` so hierarchy never flattens—use spacing and scale contrast first, lines last (**≤ 2 straight dividers per slide**, and `0` on breathing/editorial slides).
+4. **Scale & Contrast Drama**: Create genuine editorial tension—pair oversized display type (`52–110 px` headlines, pull quotes, or low-opacity background numerals) with airy, concise `16–18 px` prose and restrained `12–14 px` marginalia. For Chinese heritage/literary decks, pair calligraphic/serif display faces (`KaiTi` / `SimSun`) with clean sans body (`Microsoft YaHei`) and welcome vertical Chinese accents where authentic.
 
-### 2.1 Spacing & Partitioning Hierarchy
-1. **8 px Grid**: Keep all padding, gutters, and spacing on multiples of 8 px (`8 / 16 / 24 / 32 / 48 / 56`).
-2. **Strict Three-Tier Spacing Inequality**:
-   ```text
-   paragraph_gap < intra_zone_title_gap (T) < inter_zone_gap (G)
-   ```
-   - Body line height `1.4–1.6`, card title `1.2–1.35`, slide title `1.1–1.25` (hard floor `1.2`).
-   - Paragraph gap `= font_size × 0.5–1.0` and strictly greater than intra-line leading.
-   - Flattening any adjacent tier destroys visual hierarchy and must be fixed.
-3. **Partitioning Priority**:
-   - **Default**: Whitespace + shared alignment edges (for gaps `< 32 px`).
-   - **Second**: Full-measure `1 px` neutral hairline rule (for gaps `≥ 32 px`; budget **≤ 3 horizontal rules per slide**).
-   - **Last resort**: Subtle tinted container surface (only for real semantic grouping/status; **≤ 3 cards/blocks per slide**).
-   - **Forbidden**: Short decorative color bars/ticks beside every heading, or repeating equal-width 3-card grids on consecutive slides.
-4. **Motif Discipline**: One cross-page structural motif belongs on the primary frame/header only—never duplicated inside every card subheading.
-
-### 2.2 Density, Whitespace & Anchor Numbers
-- **Data Requires Judgment**: Every key metric must be followed by a concise takeaway (`what it means` / `decision impact` / `next action`)—raw numbers alone are dashboards, not presentations.
-- **Hero Number Discipline**: Oversized numerals (`≥ 72 px`) occupy their own line with `≥ 40 px` breathing clearance; units and qualifiers sit bottom-right aligned, never squeezed inline with multi-line prose inside a narrow box.
-- **No Hollow Containers**: Containers hug their content (`≥ 85%` planned fill). If a content slide leaves `> 60 px` unintended empty void at the bottom, either vertically center the body block or expand inter-zone gaps while keeping the title band locked.
-- **Rhythm & Asymmetry**: Avoid identical layouts on adjacent pages; never run 3 consecutive symmetric card-grid pages; Hero slides prohibit uniform equal-width card rows.
+### 2.2 De-AI Copywriting (Natural Human Voice)
+AI-slop text destroys even strong layouts. Enforce these copywriting rules across every slide title and body block:
+1. **Ban Colon-Formula Titles**: Never write more than 1–2 slides in a deck using the `四字套话：一句总结` or `从A到B：……` formula (e.g., `破局之道：……`, `三大辨识基因（一眼认出……）`). Use vivid, concrete, varied human headlines—short assertions, questions, contrast phrases, or poetic lines.
+2. **Ban Four-Character Parallel Cliché Lists**: Do not force every point into symmetric `四字成语 · 四字解释` or `国潮文创 / 数字活化 / 文旅研学` robotic triads with identical sentence length. Vary rhythm: mix a concrete example, a short punchy verdict, and a lived observation.
+3. **Ban Meta-Labels**: Never stamp paragraphs with robotic prefixes like `核心判断：`, `总结：`, `立刻能做：`, `痛点一：`, `亮点二：`. Let the typography, position, and wording itself signal what matters.
+4. **Data Requires Human Meaning**: Pair key numbers with a concrete observation or human implication rather than a dry dashboard table, and keep presentation slides concise enough to be read at a glance while spoken narration carries the full story.
 
 ### 2.3 Per-Page Explicit `Anti-pattern` Field
-In `design_spec.md §IX` (or transient Quick briefs), attach a concrete page-specific `Anti-pattern` line rather than vague advice like "avoid AI look":
-- *Hero metric slide*: `Anti-pattern: no equal-width 3-card row; do not bury the headline figure inside a chart legend corner.`
-- *Section divider*: `Anti-pattern: no 4-card preview grid; no multi-sentence body paragraphs.`
-- *Comparison slide*: `Anti-pattern: no stacked identical bullets without a visual contrast axis or difference callout.`
+In `design_spec.md §IX` (or transient Quick briefs), attach a concrete page-specific `Anti-pattern` line rather than generic advice:
+- *Heritage intro slide*: `Anti-pattern: no top full-width hairline; no 5-box button flowchart; no "三大基因" AI list.`
+- *Cultural meaning slide*: `Anti-pattern: no left-accent-bar rounded cards; no centered 3-box stacked diagram.`
+- *Action slide*: `Anti-pattern: no equal-height 3-card row; no "立刻能做：" robotic labels.`
+
+### 2.4 Learning Format from Local Reference Templates (Never Copy Content/Images)
+When the workspace contains curated design templates or preview libraries (for example creative cover cutouts, curved/orbital TOCs, museum spotlight galleries, diagonal split panels, drawer-style tabs, or staggered typography endings):
+- **Study the structural format only**: absorb spatial tension, curved/diagonal motion, lighting/spotlight contrast, asymmetric whitespace, and display-type scale variation.
+- **Keep 100% original content and imagery**: never copy placeholder copy, unrelated template graphics, or rigid boxed chrome; re-author every page natively in SVG for the current deck's subject and visual assets.
 
 ---
 
@@ -65,6 +62,6 @@ Prevent endless pixel-tweaking loops and token burn during quality checks and te
 
 1. **Per-Slide Retry Cap (Max 2 Rounds)**: If the same layout/overflow defect on a slide survives **2 consecutive local repair passes**, stop local coordinate/font-size tweaking immediately. Escalate to structural action: condense copy, split the slide, or swap to a better-fitting template source slide.
 2. **Defect-Driven Review Only**: During final verification or round-trip repair, fix **objective defects only**—overflow, overlap, illegibility, broken order, `template-text-residue` placeholders, or factual/data inconsistency. Once a slide is readable, accurate, and error-free, do **not** run cosmetic whitespace or wording polish loops.
-3. **Batch Execution for Template Reuse**: Edit, dry-run check, and validate template-reused slides in batches of **3–5 pages** instead of round-tripping the model after every single slide.
+3. **Batch Execution for Template Reuse**: Edit, dry-run check, and validate template-reused slides in batches of **3–5 pages** rather than round-tripping the model after every single slide.
 4. **Context-Safe Diagnostics**: When `svg_quality_checker.py` output is large, pass `--full-output <path>` so full JSON diagnostics go to disk and stdout prints at most 3 previews plus the summary.
 5. **User-Facing Terminology Firewall**: Keep internal tooling terms (`SlideDSL`, `authoring-svg-flat`, `0-based index`, CLI flags, JSON schema names) out of routine user progress updates. Speak in natural user language (e.g., 内容大纲 / 风格设计 / 第 3 页 / 页面检查 / 导出交付), surfacing technical details only when diagnosing an actionable blocker or when the user asks.

@@ -365,10 +365,9 @@ After every page passes the final quality check, load [`executor-notes.md`](./ex
 
 ---
 
-## 7. Quantitative Layout Floor & Repair Stop-Loss
+## 7. De-AI Typography, Anti-Monotony Composition & Repair Stop-Loss
 
-Unless overridden by an installed template or explicit design spec, enforce the measurable floor in [`zh-scene-routing.md`](./zh-scene-routing.md) §2–3:
-- **Spacing inequality (8 px grid)**: strictly preserve `paragraph_gap < intra_zone_title_gap < inter_zone_gap`; never flatten adjacent hierarchy tiers.
-- **Partitioning priority**: `whitespace + shared alignment > full-width 1 px hairline (≤ 3/slide) > subtle tinted block (≤ 3/slide)`; forbid decorative short bars beside every card heading.
-- **Hero numbers & hollow voids**: oversized numerals (`≥ 72 px`) stand on their own line with `≥ 40 px` clearance and bottom-right aligned units; resolve unintentional bottom voids `> 60 px` by centering the body block or widening inter-zone gaps while locking the title band.
-- **Stop-loss cap (max 2 retries)**: if the same per-page defect persists after 2 consecutive local fixes, stop tweaking pixels and condense copy, split content, or change layout structure; keep repair defect-driven (no cosmetic polish once clean). Pass `--full-output <path>` to `svg_quality_checker.py` whenever diagnostics are large so full JSON lands on disk and stdout stays compact.
+Unless overridden by an installed template or explicit design spec, enforce [`zh-scene-routing.md`](./zh-scene-routing.md) §2–3:
+- **Anti-monotony composition**: never copy-paste the same full-width top header underline on every slide; ban left-accent-bar rounded cards and repetitive equal-height card stacks; compose with full-bleed Page Fields, vast whitespace, break-the-grid overlaps, stepped asymmetric rhythms, organic irregular brush `<path>` marks (for ink/cultural themes), and dramatic display-to-body scale contrast.
+- **De-AI copywriting**: avoid repetitive `四字短语：总结` colon titles, forced 4-character parallel triads, and robotic meta-labels (`核心判断：`, `立刻能做：`); keep wording natural, concrete, and rhythmically varied while honoring `paragraph_gap < intra_zone_title_gap < inter_zone_gap`.
+- **Stop-loss cap (max 2 retries)**: if the same per-page defect persists after 2 consecutive local fixes, stop tweaking pixels and condense copy, split content, or change layout structure; keep repair defect-driven. Pass `--full-output <path>` to `svg_quality_checker.py` whenever diagnostics are large so full JSON lands on disk and stdout stays compact.

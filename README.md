@@ -20,9 +20,9 @@
    - Records `baselined_exempt_count` per round-trip page and emits non-blocking `template-text-residue` warnings on edited slides with unchanged editable template text.
 3. **Context-Safe Compact Diagnostics** (`scripts/svg_quality/cli.py`)
    - Adds `--full-output <path>` to write complete JSON diagnostics to disk while printing a compact summary and at most 3 previews to stdout.
-4. **Chinese High-Frequency 8-Scenario Exclusive Routing, Quantitative Anti-AI-Pattern Floor & Repair Stop-Loss** (`references/zh-scene-routing.md`)
-   - Adds mutually exclusive domain routing for General, Work Report, Academic, K-12 Courseware, Investment Research, Red-Gold Government, Brand Story, and Commercial Pitch (Persuasion vs Launch).
-   - Codifies 8 px grid spacing inequality (`paragraph_gap < intra_zone_title_gap < inter_zone_gap`), partitioning priority, hero-number clearance, hollow-void remediation, per-page concrete `Anti-pattern` prohibitions, a 2-round per-slide repair stop-loss cap, defect-driven review, and user-facing terminology isolation.
+4. **Chinese 8-Scenario Routing, De-AI Typography & Anti-Monotony Composition** (`references/zh-scene-routing.md`)
+   - Adds mutually exclusive domain routing for General, Work Report, Academic, K-12 Courseware, Investment Research, Red-Gold Government, Brand & Culture Story, and Commercial Pitch (Persuasion vs Launch).
+   - Replaces monotonous full-width header lines and left-accent-bar rounded cards with Page Field splits, break-the-grid overlaps, stepped asymmetric rhythms, organic ink/brush strokes, and de-AI human copywriting rules (banning colon-formula headlines, forced 4-character parallel triads, and robotic meta-labels), plus a 2-round per-slide stop-loss cap and terminology firewall.
 5. **Blind Story First & Batch Template Editing** (`workflows/edit-native-pptx.md`, `references/plan-core.md`, `references/executor-base.md`, `workflows/generate-pptx.md`)
    - Integrates narrative-before-template planning, 3–5 page batching, and the `slot_editor.py` fast path into native PPTX editing without altering round-trip guarantees.
 
