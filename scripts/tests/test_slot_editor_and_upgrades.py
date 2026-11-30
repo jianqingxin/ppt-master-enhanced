@@ -247,9 +247,14 @@ class SlotEditorAndUpgradesTests(unittest.TestCase):
         skill_root = SCRIPTS_DIR.parent
         gate_doc = skill_root / "references" / "prompt-refinement-gate.md"
         self.assertTrue(gate_doc.is_file())
+        gate_text = gate_doc.read_text(encoding="utf-8")
+        self.assertIn("Gemini 4 Argon", gate_text)
+        self.assertIn("Visual Preview & User Selection Gate", gate_text)
+        self.assertIn("humanizer-zh", gate_text)
         skill_md = (skill_root / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("references/prompt-refinement-gate.md", skill_md)
         self.assertIn("scripts/live_watch.py", skill_md)
+        self.assertIn("Gemini 4 Argon", skill_md)
 
 
 if __name__ == "__main__":

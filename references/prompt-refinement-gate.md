@@ -35,7 +35,28 @@ Synthesize the user's input + confirmed preferences (including any selected temp
 
 ---
 
-## 2. Live Preview Small Window (Mandatory Before Slide 1)
+## 2. Image Generation Policy & Pre-Placement Visual Selection (⛔ BLOCKING)
+
+When a deck requires AI-generated imagery:
+
+1. **Locked Image Engine (`Gemini 4 Argon` / Host-Native Only)**:
+   - Use **Gemini 4 Argon** (via the host's native `image-generator` capability) as the **sole** image generation engine.
+   - **Forbidden**: Do **not** search for, probe, recommend, or switch to third-party/external image-generation APIs or alternative models (`image_gen.py --manifest` external backends, DALL-E, Flux, Midjourney, etc.) unless the user explicitly asks to switch away from Gemini 4 Argon.
+2. **Visual Preview & User Selection Gate (⛔ BLOCKING before SVG placement)**:
+   - Immediately after generating candidate images, **present them visually to the user first** (e.g., via an embedded preview gallery/artifact or direct image display, labeled clearly with slide number & role) and wait for the user to **select, keep, or request regeneration** of specific images.
+   - **Never** embed unreviewed generated images straight into slides without user confirmation (unless the user explicitly opted out).
+   - Keep visual tone, lighting, and color temperature consistent across all selected images so they belong to the same locked visual world.
+
+---
+
+## 3. Chinese Copy Polish Hook (`humanizer-zh`)
+
+Before finalizing slide headlines, body copy, and speaker notes on Chinese decks:
+- If the local `humanizer-zh` skill is installed, apply its de-AI editing pass to strip hollow clichés, forced four-character parallelisms, colon-formula titles, and robotic meta-labels while preserving all verified facts (`Fact IDs`) and concise slide length.
+
+---
+
+## 4. Live Preview Small Window (Mandatory Before Slide 1)
 
 Before authoring `01_*.svg`, start the live preview server and launch a compact floating browser window so the user can watch every slide appear in real time and interrupt immediately if anything looks off:
 
@@ -49,7 +70,7 @@ python3 "${SKILL_DIR}/scripts/live_watch.py" "<project_path>" --width 1080 --hei
 
 ---
 
-## 3. Pilot Slide Gate (2-Slide Visual Lock-In Before Full Run)
+## 5. Pilot Slide Gate (2-Slide Visual Lock-In Before Full Run)
 
 To prevent wasting time and tokens on a full 8–20 slide deck when the rendered look doesn't match the user's taste:
 

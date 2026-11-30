@@ -17,6 +17,7 @@
 1. **Interactive Prompt-Refinement Gate, One-Template Anchor, Floating Live Watch & Pilot Slide Gate** (`references/prompt-refinement-gate.md`, `scripts/live_watch.py`)
    - Clarifies missing style, palette, typography, motion, and template preferences first, presents a readable Refined Prompt Brief, and waits for explicit user approval (even after template selection) before authoring.
    - Enforces **at most one primary template** skeleton (borrowing rhythm only, never stitching mismatched templates or copying content/images) and politely pushes back when a chosen template conflicts with the topic.
+   - Locks AI image generation exclusively to **Gemini 4 Argon** (host-native `image-generator`, never hunting for third-party image APIs), previews generated images for user selection before slide placement, and integrates `humanizer-zh` for Chinese copy de-AI polishing when installed.
    - Auto-launches a compact chrome-less floating preview window (`Chrome/Edge --app` with fallback) before Slide 1 so the user watches slides appear live and can stop anytime.
    - Pauses after P01 cover + first representative body slide (2-slide Pilot Gate) for quick visual sign-off before producing the remaining deck.
 2. **Text-Slot Outline, Dry-Run Patcher & Template Residue Inspector** (`scripts/slot_editor.py`)
