@@ -44,14 +44,14 @@ Distinct composition skeletons per slide, locked to one cohesive palette, typogr
 ### Option 1: Install via `skills` CLI (Recommended)
 
 ```bash
-# Install both the main skill and the optional visual-mechanisms sub-skill
+# Default: install lean main skill only (ppt-master)
 npx skills add jianqingxin/ppt-master-enhanced
 
-# Main skill only (lean daily workflow)
-npx skills add jianqingxin/ppt-master-enhanced --skill ppt-master
-
 # Optional add-on sub-skill: 8 native SVG + PowerPoint Morph signature mechanisms
-npx skills add jianqingxin/ppt-master-enhanced --skill ppt-signature-mechanisms
+npx skills add jianqingxin/ppt-master-enhanced --full-depth --skill ppt-signature-mechanisms
+
+# Install both main skill and optional sub-skill together
+npx skills add jianqingxin/ppt-master-enhanced --full-depth
 ```
 
 ### Option 2: Clone into Antigravity Skills Directory

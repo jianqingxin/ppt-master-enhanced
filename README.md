@@ -44,14 +44,14 @@
 ### 方式一：通过 `skills` CLI 按需安装（推荐）
 
 ```bash
-# 安装全部（主 Skill + 可选视觉机关子 Skill）
+# 默认安装清爽主力版（仅 ppt-master，零多余负担）
 npx skills add jianqingxin/ppt-master-enhanced
 
-# 仅安装清爽主力版（日常高效出稿）
-npx skills add jianqingxin/ppt-master-enhanced --skill ppt-master
+# 可选加装「视觉机关 & Morph 动效」子 Skill
+npx skills add jianqingxin/ppt-master-enhanced --full-depth --skill ppt-signature-mechanisms
 
-# 单独选装「视觉机关 & Morph 动效」子 Skill
-npx skills add jianqingxin/ppt-master-enhanced --skill ppt-signature-mechanisms
+# 一次安装全部（主 Skill + 可选视觉机关子 Skill）
+npx skills add jianqingxin/ppt-master-enhanced --full-depth
 ```
 
 ### 方式二：手动放入 Antigravity Skill 目录
