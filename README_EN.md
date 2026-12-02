@@ -1,41 +1,110 @@
-# PPT Master Enhanced (`ppt-master-enhanced`)
+# PPT Master Enhanced · Optimized for Google Antigravity
+
+**Make AI-generated PowerPoint decks stop looking AI-generated.**  
+An enhanced native-editable `.pptx` generation skill tuned specifically for **Google Antigravity** — clarify before drawing, pick images before placing, watch slides build in a floating live preview window, and sign off on a 2-slide pilot before generating the rest.
+
+[![Google Antigravity](https://img.shields.io/badge/Optimized%20for-Google%20Antigravity-4285F4?style=flat-square&logo=google)](https://github.com/jianqingxin/ppt-master-enhanced)
+[![Output](https://img.shields.io/badge/Output-Editable%20PPTX%20%2B%20SVG-D24726?style=flat-square)](#)
+[![Upstream](https://img.shields.io/badge/Based%20on-ppt--master%20v6.9.0-4F7B82?style=flat-square)](https://github.com/hugohe3/ppt-master)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
 [简体中文](README.md) | **English**
 
-> Enhanced distribution built on top of the MIT-licensed [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) (v6.9.0, Copyright © 2025-2026 Hugo He). All original attribution files (`LICENSE`, `SPONSORS.md`, `SPONSORS_CN.md`), integrity guards (`scripts/attribution_guard.py`), and core leading capabilities are preserved intact.
+---
 
-## Preserved Leading Capabilities (Unmodified)
+![Before vs After Comparison](docs/images/before-after-comparison.jpg)
 
-- **Native SVG → DrawingML/OOXML Engine**: 187 Office preset contours, Boolean shape merge, gradients/shadows/glows, decorative lettering, and chroma-key illustration sheet slicing (`slice`).
+> Same topic ("Three actions youth can take for intangible cultural heritage"): left shows the typical AI 3-card template with dead bottom whitespace; right shows **PPT Master Enhanced** — unboxed editorial spacing, staggered rhythm, cohesive Song celadon crackle accents, exported as 100% natively editable PowerPoint shapes and text.
+
+---
+
+## Full-Deck Showcase · Cohesive Visual World
+
+Distinct composition skeletons per slide, locked to one cohesive palette, typography, and visual motif across the entire deck:
+
+![Full Deck Showcase](docs/images/showcase-gallery.jpg)
+
+---
+
+## Why This Enhancement for Google Antigravity?
+
+| Common Pain Point | Default / Generic AI Flow | PPT Master Enhanced (Antigravity Tuned) |
+|---|---|---|
+| **Draws blindly from vague prompts** | Burns tokens on 15 off-target slides | **Prompt-Refinement Gate**: clarifies preferences, outputs a structured brief, waits for explicit sign-off |
+| **Obvious "AI template" look** | Equal-height 3-card grids & cliché copy | **De-AI Typography & 8-Scenario Routing**: bans boxy cards & filler labels, hooks into local `humanizer-zh` |
+| **External image API friction** | Demands third-party keys or drops bad art | **Host-Native Imagery**: defaults to Antigravity's built-in **Gemini 4 Argon** (`Pro`/`Balanced`/`Fast`) with pre-placement user selection |
+| **Black-box generation** | Only discover visual drift at the end | **Floating Live Watch + 2-Slide Pilot Gate**: compact `--app` window (Windows `--foreground` safe) + sign off after Cover + Slide 1 |
+| **Risky template text edits** | Broken XML, text overflow, leftover placeholders | **`slot_editor.py`**: reading-order `outline`, overflow-checked `--dry-run`, and `residue` placeholder detector |
+| **Context-window blowups** | Massive error JSON floods agent memory | **Compact Diagnostics (`--full-output`)**: full JSON written to disk, concise summary to stdout, 2-round repair budget |
+
+---
+
+## Quick Install for Google Antigravity
+
+### Option 1: Install via `skills` CLI (Recommended)
+
+```bash
+npx skills add jianqingxin/ppt-master-enhanced
+```
+
+### Option 2: Clone into Antigravity Skills Directory
+
+```bash
+# Workspace skill (auto-discovered by Google Antigravity)
+git clone https://github.com/jianqingxin/ppt-master-enhanced.git .agents/skills/ppt-master
+
+# Or global skill (Windows PowerShell)
+git clone https://github.com/jianqingxin/ppt-master-enhanced.git "$HOME\.gemini\config\skills\ppt-master"
+```
+
+Install Python dependencies (Python 3.10+):
+
+```bash
+pip install -r .agents/skills/ppt-master/requirements.txt
+```
+
+> Also compatible with Agent Skills hosts such as Claude Code and Codex; full built-in image selection, live floating watch, and `humanizer-zh` integration shine best in Google Antigravity.
+
+---
+
+## Key Upgrades & Preserved Capabilities
+
+<details>
+<summary><b>6 Enhanced Modules</b></summary>
+
+1. **Prompt-Refinement Gate & One-Template Anchor** (`references/prompt-refinement-gate.md`): Clarifies audience/length/style/palette/motion/template first, presents a Refined Prompt Brief, locks at most one primary template skeleton, and pushes back on mismatched templates.
+2. **Selectable Host Image Model/Tier + Selection Gate + `humanizer-zh` Hook** (`references/prompt-refinement-gate.md`): Defaults to host-native **Gemini 4 Argon** (`Pro`/`Balanced`/`Fast`), previews generated artwork for user selection before placement, and runs `humanizer-zh` when installed.
+3. **Floating Live Watch & 2-Slide Pilot Gate** (`scripts/live_watch.py`): Auto-launches a chrome-less local preview window (`Chrome/Edge --app`, with `--foreground` mode for Windows agent daemons) and pauses after Cover + first body slide for visual sign-off.
+4. **Chinese 8-Scenario Routing & De-AI Composition** (`references/zh-scene-routing.md`): Mutually exclusive domain routing, bans repetitive top hairlines / left-accent cards / 3-card boxes, enforces cross-slide visual unity ("骨异而神一").
+5. **Text-Slot Outline, Dry-Run Patcher & Residue Inspector** (`scripts/slot_editor.py`): `outline`, `set-text --dry-run`, `residue` placeholder detection with fail-closed protection.
+6. **Context-Safe Compact Diagnostics** (`scripts/svg_quality/`): `--full-output <path>`, `baselined_exempt_count` telemetry, and 2-round per-slide repair cap.
+
+</details>
+
+<details>
+<summary><b>Preserved Upstream Capabilities (Unmodified)</b></summary>
+
+- **Native SVG → DrawingML/OOXML Engine**: 187 Office preset contours, Boolean shape merge, gradients/shadows/glows, decorative lettering, and chroma-key illustration slicing (`slice`).
 - **Fact Provenance (`Fact IDs`)**: Strict separation between verifiable external sources (`F001`, …) and illustrative scenario figures (`Data class: scenario`).
-- **Two-Stage Strategy + P05 Early Gate + 5-Page `spec_lock.md` Re-Anchor**: Prevents drift and catches systemic layout bias early in long decks.
-- **Byte-Exact `--roundtrip` Native PPTX Editing**: Preserves untouched slides byte-for-byte, keeps source shape IDs for animations/Morph, and protects unsupported objects (SmartArt, complex effects, media) as atomic proxies.
+- **Two-Stage Strategy + P05 Early Gate + 5-Page `spec_lock.md` Re-Anchor**.
+- **Byte-Exact `--roundtrip` Native PPTX Editing**: Preserves untouched slides byte-for-byte, keeps source shape IDs for animations/Morph, and protects unsupported objects as atomic proxies.
 - **Full Multimedia Delivery**: Speaker notes, TTS narration audio, auto-advance timings, object animations, and native MP4 export.
 
-## Key Upgrades Added
+</details>
 
-1. **Interactive Prompt-Refinement Gate, One-Template Anchor, Floating Live Watch & Pilot Slide Gate** (`references/prompt-refinement-gate.md`, `scripts/live_watch.py`)
-   - Clarifies missing style, palette, typography, motion, and template preferences first, presents a readable Refined Prompt Brief, and waits for explicit user approval (even after template selection) before authoring.
-   - Enforces **at most one primary template** skeleton (borrowing rhythm only, never stitching mismatched templates or copying content/images) and politely pushes back when a chosen template conflicts with the topic.
-   - Lets the user choose the AI image model (defaulting to host-native **Gemini 4 Argon**, never hunting for external APIs unprompted) and quality tier (`Pro` / `Balanced` / `Fast`), previews generated images for user selection before slide placement, and integrates `humanizer-zh` for Chinese copy de-AI polishing when installed.
-   - Auto-launches a compact chrome-less floating preview window (`Chrome/Edge --app` with fallback) before Slide 1 so the user watches slides appear live and can stop anytime.
-   - Pauses after P01 cover + first representative body slide (2-slide Pilot Gate) for quick visual sign-off before producing the remaining deck.
-2. **Text-Slot Outline, Dry-Run Patcher & Template Residue Inspector** (`scripts/slot_editor.py`)
-   - `outline`: Lists editable `<text>` slots in reading order (`#`, `id`/`selector`, XML line, box size, logical column group, `[DUPLICATE]` flags, and `text_measure`-backed capacity margin).
-   - `set-text --dry-run` / `set-text`: Safely patches text by `id`/`selector` with pre-write overflow estimation, first-run typography preservation, stale trailing `<tspan>` cleanup, `null`-to-delete, and fail-closed protection.
-   - `residue`: Detects unchanged template placeholder text (`template-text-residue`) on edited slides.
-3. **Round-Trip Baseline Exemption Telemetry & Context-Safe Compact Diagnostics** (`scripts/svg_quality/checker.py`, `scripts/svg_quality/cli.py`)
-   - Records `baselined_exempt_count`, emits non-blocking `template-text-residue` warnings, and adds `--full-output <path>` to write complete JSON diagnostics to disk while emitting at most 3 previews to stdout.
-4. **Chinese 8-Scenario Routing, De-AI Typography, Anti-Monotony Composition & Cross-Slide Unity** (`references/zh-scene-routing.md`)
-   - Adds mutually exclusive Chinese domain routing, bans monotonous full-width header lines / left-accent-bar cards / AI-slop copywriting, enforces one cohesive visual world ("骨异而神一") when borrowing reference formats, and caps per-slide repair retries at 2 rounds.
+---
 
-## Verification
+## Verification Commands
 
 ```bash
 python3 scripts/attribution_guard.py
 PYTHONPATH=scripts python3 -m unittest -v scripts/tests/test_slot_editor_and_upgrades.py
 ```
 
-## License
+---
+
+## Attribution & License
+
+Enhanced distribution built on top of the MIT-licensed **[hugohe3/ppt-master](https://github.com/hugohe3/ppt-master)** (v6.9.0, Copyright © 2025-2026 Hugo He). All original attribution files (`LICENSE`, `SPONSORS.md`, `SPONSORS_CN.md`), integrity guards (`scripts/attribution_guard.py`), and core leading capabilities are preserved intact.
 
 MIT License — see [LICENSE](LICENSE) (Copyright © 2025-2026 Hugo He).

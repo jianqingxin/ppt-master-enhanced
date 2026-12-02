@@ -1,51 +1,114 @@
-# PPT Master 增强版（`ppt-master-enhanced`）
+# PPT Master 增强版 · 专为 Google Antigravity 优化
+
+**让 AI 做的 PPT 不再一股 AI 味。**  
+专为 **Google Antigravity（谷歌反重力）** 深度调优的原生可编辑 `.pptx` 生成 Skill —— 先确认再动笔、先挑图再进画布、悬浮小窗实时盯盘，2 页定妆后再批量成稿。
+
+[![Google Antigravity](https://img.shields.io/badge/Optimized%20for-Google%20Antigravity-4285F4?style=flat-square&logo=google)](https://github.com/jianqingxin/ppt-master-enhanced)
+[![Output](https://img.shields.io/badge/Output-Editable%20PPTX%20%2B%20SVG-D24726?style=flat-square)](#)
+[![Upstream](https://img.shields.io/badge/Based%20on-ppt--master%20v6.9.0-4F7B82?style=flat-square)](https://github.com/hugohe3/ppt-master)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
 **简体中文** | [English](README_EN.md)
 
-> 基于 MIT 协议开源项目 [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master)（v6.9.0，Copyright © 2025-2026 Hugo He）构建的增强版本。完整保留原项目版权声明、`LICENSE`、`SPONSORS.md`、`SPONSORS_CN.md`、完整性守卫（`scripts/attribution_guard.py`）以及全部核心领先能力。
+---
+
+![普通 AI 模板 vs PPT Master 增强版对比](docs/images/before-after-comparison.jpg)
+
+> 同一个主题（「非遗 · 青年行动三件事」）：左侧是 AI 最爱画的齐平三卡片 + 大面积死白；右侧是增强版生成的**去框错落排版 + 宋瓷金丝开片细线**，且导出为 100% 原生可编辑的 PowerPoint 文件。
 
 ---
 
-## 核心升级亮点（v3 交互共创增强）
+## 整套成稿实拍 ·「骨异而神一」
 
-### 1. 先反问、先优化提示词、确认后再生成（`references/prompt-refinement-gate.md`）
-- **绝不闷头瞎画**：收到模糊需求后不直接生图或写页，而是先用一轮简洁核实对齐 **目标受众/页数时长、整体风格、主底色与配色、字体组合、动效选择、是否选用模板**。
-- **输出《优化后制作指令单》**：整合你的原始想法、补充偏好与选定模板，形成结构清晰的蓝图；**即便选定了模板，也必须等你明确确认“可以”后才动手**。
-- **单模板骨架防割裂 & 主动把关**：一般只锚定 **1 套** 最贴合的主模板，只借其骨架与节奏，绝不拼凑多套异质模板导致跨页割裂；若所选模板与主题明显不搭，Agent 会主动提出反对建议与替代方案；文案与图片始终 100% 原创。
+每页构图骨架不重复，但全篇锁死同一套底色、色温、字体与视觉母题，告别“东拼西凑的模板感”：
 
-### 2. 生图模型与等级可选（默认 Gemini 4 Argon）+ 选图预览门禁 + 中文文案去 AI 润色（`references/prompt-refinement-gate.md`）
-- **生图模型 & 质量等级可选**：前置确认阶段可直接选择生图模型（默认推荐宿主内置 **Gemini 4 Argon**，也可按需切换指定模型或不生图，绝不私自乱找第三方 API）及生图等级（**Pro 高精展陈级 / Balanced 均衡标准级 / Fast 极速轻量级**）。
-- **先看图挑选，再进画布**：所有生成的配图先直接发给用户预览与挑选确认（保留/重画/微调），确认后再嵌入幻灯片，杜绝盲目塞图。
-- **中文润色联动**：检测到本机已安装 `humanizer-zh` 时，自动对中文标题、正文与口播稿过一遍去 AI 腔润色。
-
-### 3. 实时监控悬浮小窗口 + 2 页样板定妆门禁（`scripts/live_watch.py`）
-- **全程透明可见**：在绘制第 1 页之前自动启动本地实时预览服务，并在本机弹出紧凑无多余标签栏的悬浮预览小窗（Chrome/Edge `--app` 模式，自动回退默认浏览器），边生成边实时查看，不满意随时叫停。
-- **2 页样板定妆（Pilot Slide Gate）**：先出 **封面 + 第 1 张代表性正文页** 让你在实时小窗确认画风、留白、字体与色调，满意后再批量完成剩余页面，彻底避免一次性烧完时间与额度。
-
-### 4. 去 AI 味排印、打破单调线条与「骨异而神一」（`references/zh-scene-routing.md`）
-- **中文高频 8 场景互斥路由**：精准区分通用、工作汇报、学术答辩、中小学教学课件、投资分析、红金政务风、品牌/文化故事、商业提案（说服型/发布型）。
-- **告别 AI 模板腔与整齐线条**：禁止页页复制同款顶部全宽横线、禁止“浅底圆角框 + 左侧彩色竖条”、禁止齐平三卡片与四字对仗八股、禁止 `核心判断：` / `立刻能做：` 等机械标签。
-- **跨页视觉统一（骨异而神一）**：每页构图骨架可以灵活变化，但全篇锁定同一套主底色极性、色温、字体与母题系统，拒绝深浅乱跳与拼贴割裂。
-
-### 5. 模板文本槽大纲、`--dry-run` 安全改写与占位残留检测（`scripts/slot_editor.py`）
-- **`outline`**：无需通读数千行 SVG XML，按阅读顺序列出所有可编辑文本槽（序号 `#`、`id`/选择器、行号、逻辑栏分组、`[DUPLICATE]` 重复标记、实测容量余量）。
-- **`set-text --dry-run` / `set-text`**：写入前先测算水平/垂直溢出；保留首 run 排版样式并清理残余 `<tspan>`；支持传 `null` 删框；对缺失/重复/只读 Master-Layout/原子 Proxy 槽位 fail-closed 报错保护。
-- **`residue`**：自动检测已编辑页面中仍与原模板一字不差的占位文字（`template-text-residue` 警告），区分固定页脚/年份与疑似漏改占位符。
-
-### 6. 基线豁免计数 & 上下文防爆紧凑诊断（`scripts/svg_quality/`）
-- Round-trip 校验自动记录 `baselined_exempt_count` 并输出非阻塞 `template-text-residue` 告警。
-- 新增 `--full-output <path>` 参数：完整 JSON 诊断写入磁盘，终端仅输出规模摘要与最多 3 条优先预览，避免大报错撑爆上下文窗口。
-- 内置单页最多 2 轮止损修复预算与缺陷驱动复核，防止无限微调循环。
+![整套成稿节选](docs/images/showcase-gallery.jpg)
 
 ---
 
-## 完整保留的原生领先能力（未修改）
+## 为什么专为 Google Antigravity 做这版增强？
 
-- **原生 SVG → DrawingML/OOXML 渲染引擎**：187 种 Office 预设形状、布尔合并、渐变/光晕/投影、艺术字及九宫格色键切图（`slice`）。
+| 痛点场景 | 普通 AI / 默认工作流 | PPT Master 增强版（Antigravity 优化） |
+|---|---|---|
+| **需求模糊就开画** | 闷头生成 15 页，跑偏了全作废 | **先反问对齐偏好 → 出《优化后制作指令单》→ 你说“可以”再动手** |
+| **一股 AI 模板味** | 齐平三卡片、彩色竖条框、八股文腔 | **去 AI 味排印 + 中文 8 场景互斥路由 + 自动联动 `humanizer-zh` 润色** |
+| **配图难用 / 盲目塞图** | 要自己配第三方 API Key，烂图直接塞进页 | **原生调用 Antigravity 内置生图（默认 Gemini 4 Argon，Pro/Balanced/Fast 三档可选），先发图给你挑选再入画布** |
+| **黑盒盲等** | 跑完才知道画风不对，白烧额度 | **本地悬浮预览小窗（Windows `--foreground` 稳定常驻）+ 2 页样板定妆（Pilot Gate），满意再出余页** |
+| **改模板字怕撑爆框** | 手改 XML 易错位、留一堆占位符 | **`slot_editor.py` 一键列大纲、`--dry-run` 溢出预演、自动扫出未改占位残留** |
+| **长流程撑爆上下文** | 报错 JSON 刷屏导致 Agent 失忆 | **`--full-output` 落盘完整报告，终端只留精简摘要 + 单页 2 轮止损预算** |
+
+---
+
+## 30 秒安装到 Google Antigravity
+
+### 方式一：通过 `skills` CLI 一键安装（推荐）
+
+```bash
+npx skills add jianqingxin/ppt-master-enhanced
+```
+
+### 方式二：手动放入 Antigravity Skill 目录
+
+```bash
+# 安装到当前工作区（Antigravity 自动识别）
+git clone https://github.com/jianqingxin/ppt-master-enhanced.git .agents/skills/ppt-master
+
+# 或安装为全局 Skill（Windows PowerShell）
+git clone https://github.com/jianqingxin/ppt-master-enhanced.git "$HOME\.gemini\config\skills\ppt-master"
+```
+
+安装依赖（仅需 Python 3.10+）：
+
+```bash
+pip install -r .agents/skills/ppt-master/requirements.txt
+```
+
+### 怎么用？
+
+在 Antigravity 对话框里直接说出你的主题即可，例如：
+
+> 「用 ppt-master 帮我做一份 10 页《雨过天青 · 汝瓷》文化汇报 PPT，5 分钟演讲用」
+
+Agent 会自动进入 **反问对齐 → 输出指令单确认 → 选图确认 → 悬浮小窗 2 页定妆 → 全套导出 `.pptx`** 的可控共创流程。
+
+> 同样兼容遵循 Agent Skills 规范的 Claude Code、Codex 等客户端；在 Google Antigravity 中可获得内置生图、悬浮小窗与本地 `humanizer-zh` 联动的完整体验。
+
+---
+
+## 核心增强模块一览
+
+<details>
+<summary><b>展开查看 6 大增强模块与脚本路径</b></summary>
+
+1. **先反问、出指令单、单模板骨架防割裂**（`references/prompt-refinement-gate.md`）
+   - 先用一轮简洁核实对齐受众/页数、风格、配色、字体、动效与是否选用模板，输出《优化后制作指令单》并等明确确认后才动手。
+   - 最多锚定 1 套主模板骨架，拒绝跨页混搭拼凑；若模板与主题明显不搭，主动劝退并给替代方案。
+2. **生图模型与质量可选 + 选图门禁 + `humanizer-zh` 联动**（`references/prompt-refinement-gate.md`）
+   - 支持直接指定生图模型（默认 Antigravity 宿主内置 **Gemini 4 Argon**，绝不私自乱找第三方 API）与等级（**Pro / Balanced / Fast**），也支持纯矢量不生图。
+   - 配图先预览挑选（保留/重画/微调）再入画布；本机装有 `humanizer-zh` 时自动给中文标题、正文和口播稿去 AI 腔。
+3. **实时悬浮预览小窗 + 2 页样板定妆**（`scripts/live_watch.py`）
+   - 第 1 页绘制前自动拉起无多余标签栏的本地悬浮小窗（Chrome/Edge `--app` 模式 + Windows `--foreground` 常驻），边画边看随时叫停。
+   - 先出「封面 + 第 1 张代表正文页」定妆，确认画风与留白后再批量完成余页。
+4. **中文 8 场景互斥路由 + 去 AI 味排印 +「骨异而神一」**（`references/zh-scene-routing.md`）
+   - 覆盖通用、工作汇报、学术答辩、中小学课件、投资分析、红金政务、品牌/文化故事、商业提案 8 大中文高频场景。
+   - 禁用“浅底圆角框 + 左侧彩色竖条”、齐平三卡片、页页同款顶部横线、四字对仗八股与 `核心判断：` 等机械标签。
+5. **模板文本槽大纲、`--dry-run` 溢出预演与占位残留扫描**（`scripts/slot_editor.py`）
+   - `outline` 按阅读顺序列出可编辑槽位与实测容量；`set-text --dry-run` 写入前测溢出并保留首 run 样式；`residue` 扫出漏改的模板占位文字。
+6. **上下文防爆紧凑诊断 + 止损预算**（`scripts/svg_quality/`）
+   - `--full-output <path>` 将完整 JSON 诊断写盘，终端只给摘要与最多 3 条优先项；单页最多 2 轮止损修复，杜绝死循环。
+
+</details>
+
+<details>
+<summary><b>展开查看完整保留的原版核心能力（未修改）</b></summary>
+
+- **原生 SVG → DrawingML/OOXML 引擎**：187 种 Office 预设形状、布尔合并、渐变/光晕/投影、艺术字及九宫格色键切图（`slice`）。
 - **`Fact IDs` 事实溯源契约**：严格区分外部真实事实引用（`F001`）与示例规划假设（`Data class: scenario`）。
-- **P05 早期门禁（Early Gate）+ 每 5 页 `spec_lock.md` 重锚**：长文稿防风格漂移与系统性排版偏差。
-- **字节级无损 `--roundtrip` 原生 PPTX 编辑**：未改页原样 `passthrough` 还原、保留源 `shape-id` 兼容动画与 Morph、不支持对象以原子 Proxy 无损保留。
+- **P05 早期门禁 + 每 5 页 `spec_lock.md` 重锚**：长文稿防风格漂移。
+- **字节级无损 `--roundtrip` 原生 PPTX 编辑**：未改页原样 `passthrough`，保留源 `shape-id` 兼容动画与 Morph。
 - **全链路多媒体交付**：演讲者备注、TTS 配音、自动换片时序、对象动画与原生 MP4 视频导出。
+
+</details>
 
 ---
 
@@ -56,11 +119,11 @@
 python3 scripts/attribution_guard.py
 PYTHONPATH=scripts python3 -m unittest -v scripts/tests/test_slot_editor_and_upgrades.py
 
-# 2. 启动实时悬浮预览小窗口（生成第 1 页前运行）
+# 2. 启动实时悬浮预览小窗口（Windows 后台常驻加 --foreground）
 python3 scripts/live_watch.py projects/<project_name> --width 1080 --height 700
 python3 scripts/live_watch.py projects/<project_name> --shutdown
 
-# 3. 模板/页面文本槽大纲、干跑防溢出与精准写入
+# 3. 文本槽大纲、干跑防溢出写入、占位残留检查
 python3 scripts/slot_editor.py outline projects/<project_name>/svg_output/01_cover.svg
 python3 scripts/slot_editor.py set-text projects/<project_name>/svg_output/01_cover.svg --dry-run --edits '{"cover_presenter":"汇报人：张三"}'
 python3 scripts/slot_editor.py residue projects/<roundtrip_workspace>
@@ -71,6 +134,8 @@ python3 scripts/svg_quality_checker.py projects/<project_name> --quick-generate 
 
 ---
 
-## 开源协议
+## 致谢与开源协议
+
+本项目基于 MIT 协议开源项目 **[hugohe3/ppt-master](https://github.com/hugohe3/ppt-master)**（v6.9.0，Copyright © 2025-2026 Hugo He）构建，完整保留原项目版权声明、`LICENSE`、`SPONSORS.md`、`SPONSORS_CN.md`、完整性守卫（`scripts/attribution_guard.py`）以及全部核心引擎能力。
 
 MIT License —— 详见 [LICENSE](LICENSE)（Copyright © 2025-2026 Hugo He）。
