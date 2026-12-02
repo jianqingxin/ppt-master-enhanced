@@ -44,7 +44,14 @@ Distinct composition skeletons per slide, locked to one cohesive palette, typogr
 ### Option 1: Install via `skills` CLI (Recommended)
 
 ```bash
+# Install both the main skill and the optional visual-mechanisms sub-skill
 npx skills add jianqingxin/ppt-master-enhanced
+
+# Main skill only (lean daily workflow)
+npx skills add jianqingxin/ppt-master-enhanced --skill ppt-master
+
+# Optional add-on sub-skill: 8 native SVG + PowerPoint Morph signature mechanisms
+npx skills add jianqingxin/ppt-master-enhanced --skill ppt-signature-mechanisms
 ```
 
 ### Option 2: Clone into Antigravity Skills Directory
@@ -64,6 +71,12 @@ pip install -r .agents/skills/ppt-master/requirements.txt
 ```
 
 > Also compatible with Agent Skills hosts such as Claude Code and Codex; full built-in image selection, live floating watch, and `humanizer-zh` integration shine best in Google Antigravity.
+
+---
+
+## Optional Add-On Sub-Skill: `ppt-signature-mechanisms`
+
+Advanced presentation mechanics are packaged separately under `skills/ppt-signature-mechanisms/` so the core `ppt-master` skill stays lightweight until you opt in. It includes **8 copyright-clean SVG + PowerPoint Morph (`!!`) recipes** (`cutout-hero`, `orbital-toc`, `spotlight-focus`, `drawer-tabs`, `morph-timeline`, `zoom-carousel`, `iris-transition`, `shutter-finale`) guarded by a programmatic **One-Mechanism-Per-Deck** validator (`mechanism_kit.py`) so decks stay cohesive instead of turning into template medleys.
 
 ---
 

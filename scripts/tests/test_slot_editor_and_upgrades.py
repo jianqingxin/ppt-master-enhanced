@@ -352,6 +352,92 @@ class SlotEditorAndUpgradesTests(unittest.TestCase):
             self.assertEqual(second_sync["ready_count"], 2)
             self.assertEqual(second_sync["missing_count"], 0)
 
+    def test_signature_mechanisms_subskill_and_one_mechanism_guard(self) -> None:
+        skill_root = SCRIPTS_DIR.parent
+        subskill_dir = skill_root / "skills" / "ppt-signature-mechanisms"
+        subskill_md = subskill_dir / "SKILL.md"
+        catalog_md = subskill_dir / "references" / "mechanisms-catalog.md"
+        kit_script = subskill_dir / "scripts" / "mechanism_kit.py"
+
+        self.assertTrue(subskill_md.is_file())
+        self.assertTrue(catalog_md.is_file())
+        self.assertTrue(kit_script.is_file())
+        self.assertIn("name: ppt-signature-mechanisms", subskill_md.read_text(encoding="utf-8"))
+
+        # List returns all 8 curated mechanisms.
+        list_proc = subprocess.run(
+            [sys.executable, str(kit_script), "list", "--json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(list_proc.returncode, 0, list_proc.stderr)
+        list_payload = json.loads(list_proc.stdout)
+        self.assertEqual(len(list_payload["items"]), 8)
+
+        # Recommend handles Chinese scene aliases cleanly.
+        rec_proc = subprocess.run(
+            [sys.executable, str(kit_script), "recommend", "--scene", "文化", "--json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(rec_proc.returncode, 0, rec_proc.stderr)
+        rec_payload = json.loads(rec_proc.stdout)
+        self.assertEqual(rec_payload["canonical_scene"], "culture")
+        self.assertEqual(rec_payload["max_allowed_per_deck"], 1)
+        rec_ids = {item["id"] for item in rec_payload["recommended"]}
+        self.assertIn("cutout-hero", rec_ids)
+        self.assertIn("drawer-tabs", rec_payload["avoid"])
+
+        # Scaffold produces a palette-locked Morph naming block.
+        scaf_proc = subprocess.run(
+            [
+                sys.executable,
+                str(kit_script),
+                "scaffold",
+                "orbital-toc",
+                "--palette-bg",
+                "#F6F4EF",
+                "--palette-accent",
+                "#4F7B82",
+                "--json",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(scaf_proc.returncode, 0, scaf_proc.stderr)
+        scaf_payload = json.loads(scaf_proc.stdout)
+        self.assertIn("!!orbital_ring", scaf_payload["brief_markdown"])
+        self.assertIn("#4F7B82", scaf_payload["brief_markdown"])
+
+        # One-Mechanism Rule: 1 valid passes, 2 valid fails closed (exit 2).
+        ok_val = subprocess.run(
+            [sys.executable, str(kit_script), "validate-selection", "orbital-toc", "--json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(ok_val.returncode, 0, ok_val.stderr)
+        self.assertTrue(json.loads(ok_val.stdout)["valid"])
+
+        medley_val = subprocess.run(
+            [
+                sys.executable,
+                str(kit_script),
+                "validate-selection",
+                "orbital-toc",
+                "spotlight-focus",
+                "--json",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(medley_val.returncode, 2)
+        self.assertFalse(json.loads(medley_val.stdout)["valid"])
+
 
 if __name__ == "__main__":
     unittest.main()

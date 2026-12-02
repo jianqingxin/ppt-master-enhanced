@@ -41,10 +41,17 @@
 
 ## 30 秒安装到 Google Antigravity
 
-### 方式一：通过 `skills` CLI 一键安装（推荐）
+### 方式一：通过 `skills` CLI 按需安装（推荐）
 
 ```bash
+# 安装全部（主 Skill + 可选视觉机关子 Skill）
 npx skills add jianqingxin/ppt-master-enhanced
+
+# 仅安装清爽主力版（日常高效出稿）
+npx skills add jianqingxin/ppt-master-enhanced --skill ppt-master
+
+# 单独选装「视觉机关 & Morph 动效」子 Skill
+npx skills add jianqingxin/ppt-master-enhanced --skill ppt-signature-mechanisms
 ```
 
 ### 方式二：手动放入 Antigravity Skill 目录
@@ -72,6 +79,33 @@ pip install -r .agents/skills/ppt-master/requirements.txt
 Agent 会自动进入 **反问对齐 → 输出指令单确认 → 选图确认 → 悬浮小窗 2 页定妆 → 全套导出 `.pptx`** 的可控共创流程。
 
 > 同样兼容遵循 Agent Skills 规范的 Claude Code、Codex 等客户端；在 Google Antigravity 中可获得内置生图、悬浮小窗与本地 `humanizer-zh` 联动的完整体验。
+
+---
+
+## 可选装子 Skill：`ppt-signature-mechanisms`（8 套原生 SVG + Morph 视觉机关）
+
+日常做汇报追求清爽克制，不需要一直背着大段花哨动效规范；因此我们将高阶模板视觉技巧独立拆分为**可选装子 Skill**（`skills/ppt-signature-mechanisms/`），平时零上下文负担，需要出彩时按需启用：
+
+- **严格单机关铁律**：每套 PPT 最多启用 **1 个**主力视觉机关（脚本 `validate-selection` 强制拦截混搭），其余页面保持开阔呼吸排版，绝不拼凑“花活大杂烩”。
+- **100% 原创开源合规**：不含任何第三方商业 `.pptx` 模板，全部抽象为原生 SVG 几何配方 + PowerPoint 平滑切换（`!!` 同名 Morph）参数，并自动翻译成主流程锁定的底色与字体系。
+
+| ID | 视觉机关 | 适用页 / 场景 |
+|---|---|---|
+| `cutout-hero` | 镂空遮罩开场封面 | 品牌/文化/发布会封面定调 |
+| `orbital-toc` | 旋转轨道 / 弧形转盘目录 | 3–5 章节目录与过场（Morph） |
+| `spotlight-focus` | 聚光灯焦点切换 | 发布会/课件逐项聚焦（Morph） |
+| `drawer-tabs` | 侧边抽拉分栏卡 | 工作汇报/方案 3–4 要点展开（Morph） |
+| `morph-timeline` | 镜头平移时间轴 | 发展历程/里程碑横移推进（Morph） |
+| `zoom-carousel` | 焦点放大多图画廊 | 作品集/非遗实景多图展示（Morph） |
+| `iris-transition` | 圆圈 / 几何虹膜过渡 | 章节平滑衔接过渡（Morph） |
+| `shutter-finale` | 上下闭合 / 阶梯收尾 | 演讲/答辩高记忆点收尾 |
+
+```bash
+# 查看全部 8 套机关 / 按场景推荐 / 生成单机关锁定蓝图
+python3 skills/ppt-signature-mechanisms/scripts/mechanism_kit.py list
+python3 skills/ppt-signature-mechanisms/scripts/mechanism_kit.py recommend --scene culture
+python3 skills/ppt-signature-mechanisms/scripts/mechanism_kit.py scaffold orbital-toc --palette-bg "#F6F4EF" --palette-accent "#4F7B82"
+```
 
 ---
 
