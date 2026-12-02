@@ -32,7 +32,7 @@
 |---|---|---|
 | **需求模糊就开画** | 闷头生成 15 页，跑偏了全作废 | **先反问对齐偏好 → 出《优化后制作指令单》→ 你说“可以”再动手** |
 | **一股 AI 模板味** | 齐平三卡片、彩色竖条框、八股文腔 | **去 AI 味排印 + 中文 8 场景互斥路由 + 自动联动 `humanizer-zh` 润色** |
-| **配图难用 / 盲目塞图** | 要自己配第三方 API Key，烂图直接塞进页 | **原生调用 Antigravity 内置生图（默认 Gemini 4 Argon，Pro/Balanced/Fast 三档可选），先发图给你挑选再入画布** |
+| **配图锁死 / 盲目塞图** | 强制绑定单一厂商，或烂图直接塞进页 | **双模式配图（不绑定 Gemini）**：**① 宿主内置生图**零配置直出（Pro/Balanced/Fast）；**② 外部自选通道**（15 家 API 后端或导出提示词去 Google Flow 香蕉 2.1 / Midjourney / 即梦出图后 `image_source.py sync` 同步）；全路径先挑图再入画布 |
 | **黑盒盲等** | 跑完才知道画风不对，白烧额度 | **本地悬浮预览小窗（Windows `--foreground` 稳定常驻）+ 2 页样板定妆（Pilot Gate），满意再出余页** |
 | **改模板字怕撑爆框** | 手改 XML 易错位、留一堆占位符 | **`slot_editor.py` 一键列大纲、`--dry-run` 溢出预演、自动扫出未改占位残留** |
 | **长流程撑爆上下文** | 报错 JSON 刷屏导致 Agent 失忆 | **`--full-output` 落盘完整报告，终端只留精简摘要 + 单页 2 轮止损预算** |
@@ -83,9 +83,10 @@ Agent 会自动进入 **反问对齐 → 输出指令单确认 → 选图确认 
 1. **先反问、出指令单、单模板骨架防割裂**（`references/prompt-refinement-gate.md`）
    - 先用一轮简洁核实对齐受众/页数、风格、配色、字体、动效与是否选用模板，输出《优化后制作指令单》并等明确确认后才动手。
    - 最多锚定 1 套主模板骨架，拒绝跨页混搭拼凑；若模板与主题明显不搭，主动劝退并给替代方案。
-2. **生图模型与质量可选 + 选图门禁 + `humanizer-zh` 联动**（`references/prompt-refinement-gate.md`）
-   - 支持直接指定生图模型（默认 Antigravity 宿主内置 **Gemini 4 Argon**，绝不私自乱找第三方 API）与等级（**Pro / Balanced / Fast**），也支持纯矢量不生图。
-   - 配图先预览挑选（保留/重画/微调）再入画布；本机装有 `humanizer-zh` 时自动给中文标题、正文和口播稿去 AI 腔。
+2. **双模式配图引擎（不强制绑定 Gemini）+ 选图门禁 + `humanizer-zh` 联动**（`scripts/image_source.py`、`references/prompt-refinement-gate.md`）
+   - **选项 A · 宿主内置生图（`host-native`）**：零 API Key 直调宿主内置生图能力（如 Google Antigravity 内置生图），支持 **Pro / Balanced / Fast** 三档质量策略。
+   - **选项 B · 外部自选通道（完全解耦，不锁厂商）**：支持 `scripts/image_gen.py` 的 15 家 API 后端（OpenAI、Google API `gemini-nano-banana-2.1`、通义 Qwen、智谱 GLM、火山 Seedream、FLUX、OpenRouter 等），或导出 `images/image_prompts.md` 提示词工单到 **Google Flow（Nano Banana 2.1，2K/4K + 参考图锁风格）** / **Midjourney** / **即梦** / **ComfyUI** 出图，丢进 `images/` 后执行 `image_source.py sync` 自动验收；也可选择纯矢量/实拍不生图。
+   - 无论哪种模式，配图均先预览挑选（保留/重画/替换）再入画布；本机装有 `humanizer-zh` 时自动给中文标题、正文和口播稿去 AI 腔。
 3. **实时悬浮预览小窗 + 2 页样板定妆**（`scripts/live_watch.py`）
    - 第 1 页绘制前自动拉起无多余标签栏的本地悬浮小窗（Chrome/Edge `--app` 模式 + Windows `--foreground` 常驻），边画边看随时叫停。
    - 先出「封面 + 第 1 张代表正文页」定妆，确认画风与留白后再批量完成余页。
@@ -119,16 +120,20 @@ Agent 会自动进入 **反问对齐 → 输出指令单确认 → 选图确认 
 python3 scripts/attribution_guard.py
 PYTHONPATH=scripts python3 -m unittest -v scripts/tests/test_slot_editor_and_upgrades.py
 
-# 2. 启动实时悬浮预览小窗口（Windows 后台常驻加 --foreground）
+# 2. 检测当前环境可用的双模式生图通道 / 外部出图后一键同步清单
+python3 scripts/image_source.py detect
+python3 scripts/image_source.py sync projects/<project_name>
+
+# 3. 启动实时悬浮预览小窗口（Windows 后台常驻加 --foreground）
 python3 scripts/live_watch.py projects/<project_name> --width 1080 --height 700
 python3 scripts/live_watch.py projects/<project_name> --shutdown
 
-# 3. 文本槽大纲、干跑防溢出写入、占位残留检查
+# 4. 文本槽大纲、干跑防溢出写入、占位残留检查
 python3 scripts/slot_editor.py outline projects/<project_name>/svg_output/01_cover.svg
 python3 scripts/slot_editor.py set-text projects/<project_name>/svg_output/01_cover.svg --dry-run --edits '{"cover_presenter":"汇报人：张三"}'
 python3 scripts/slot_editor.py residue projects/<roundtrip_workspace>
 
-# 4. 上下文防爆紧凑质量检查
+# 5. 上下文防爆紧凑质量检查
 python3 scripts/svg_quality_checker.py projects/<project_name> --quick-generate --canonical-authoring --stage final --full-output projects/<project_name>/validation/svg_quality_report.json
 ```
 

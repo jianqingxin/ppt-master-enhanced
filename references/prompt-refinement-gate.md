@@ -21,9 +21,14 @@ Infer whatever is already clear from the user's message or attachments, propose 
    - Does the user want free design or a reference template?
    - **One-Template & One-Mechanism Rule**: Select **at most ONE primary template AND at most ONE signature visual gimmick/mechanism per deck** (for example, do **not** combine an orbital wheel TOC + hanging spotlight scrolls + side drawer tabs + arched silhouettes + staggered kinetic finale inside the same deck, even on a unified background). Let **one** chosen mechanism anchor the deck's visual identity while all other slides rely on restrained, airy typography and photography variations — never a showcase medley of 4–5 unrelated tricks.
    - **Active Advisory Pushback (Required)**: If a user-picked template or style clashes with the topic, audience, or content density (e.g., neon multi-photo carousel for a formal 5-minute academic/heritage report, or cluttered dark grids for an airy cultural story), **politely push back**, explain the exact mismatch, and recommend a better-fitting alternative.
-6. **Image Model & Quality Tier Selection**:
-   - **Image model**: default to **`Gemini 4 Argon`** (host-native `image-generator`), while allowing the user to explicitly pick an alternate configured model or `No AI images` (real user photos / pure vector only). Never hunt for third-party image APIs unless the user explicitly selects one.
-   - **Quality / speed tier**: offer a clear tier choice before generating — **`Pro` (高精展陈级，默认推荐，细节与光影最优)** / **`Balanced` (均衡标准级，速度与画质平衡)** / **`Fast` (极速轻量级，快速出图省额度)** — and map the chosen tier to both prompt craft and subagent execution model (`pro` / `inherit` / `flash`).
+6. **Dual-Mode Image Source Selection (No Vendor / Gemini Lock-In)**:
+   - Run `python3 "${SKILL_DIR}/scripts/image_source.py" detect` if helpful, and offer **two first-class AI image sourcing choices** (plus `none` for pure vector / user real photos) without locking the user to Gemini or any single provider:
+     - **Option A — Host Built-In Image Generator (`host-native`, zero-config)**: Directly uses the active host's native `image-generator` capability (e.g. Google Antigravity's built-in image engine; no external API key needed), with selectable quality tier: **`Pro` (高精展陈级，默认推荐)** / **`Balanced` (均衡标准级)** / **`Fast` (极速轻量级)**.
+     - **Option B — External / Bring-Your-Own Image Source (Vendor-Neutral)**:
+       - **B1 · Multi-Backend API (`api`)**: Dispatches through `scripts/image_gen.py` to any of the 15 supported backends (OpenAI, Google Gemini API `gemini-nano-banana-2.1`, Qwen, Zhipu GLM-Image, Volcengine Seedream, BFL FLUX, MiniMax, Stability, Ideogram, OpenRouter, SiliconFlow, fal, Replicate, etc.) based on user selection / `.env`.
+       - **B2 · External Studio Prompt-Pack (`manual`)**: Exports paste-ready prompts & exact aspect ratios to `images/image_prompts.md` so the user can generate hero/consistent assets in **Google Flow (Nano Banana 2.1, 2K/4K + multi-reference consistency)**, **Midjourney**, **Jimeng**, or local **ComfyUI/Flux**, drop the files into `<project>/images/`, and verify/sync via `python3 "${SKILL_DIR}/scripts/image_source.py" sync "<project_path>"`.
+     - **Option C — No AI Images (`none`)**: Pure native SVG diagrams + user-supplied real photos only.
+   - Never silently switch providers or probe unconfigured third-party APIs outside the mode the user confirmed.
 
 ### Step 0.2 — Present the Refined Prompt Brief for Explicit Approval
 Synthesize the user's input + confirmed preferences (including any selected template) into a clear, readable **《优化后制作指令单 / Refined Prompt Brief》**:
@@ -38,16 +43,17 @@ Synthesize the user's input + confirmed preferences (including any selected temp
 
 ---
 
-## 2. Image Generation Policy & Pre-Placement Visual Selection (⛔ BLOCKING)
+## 2. Dual-Mode Image Generation Policy & Pre-Placement Visual Selection (⛔ BLOCKING)
 
 When a deck requires AI-generated imagery:
 
-1. **Selectable Image Engine & Quality Tier (Default: `Gemini 4 Argon` + `Pro`)**:
-   - Present the image model (`Gemini 4 Argon` [default], user-specified alternative, or `none`) and quality tier (`Pro` / `Balanced` / `Fast`) during Phase 0 clarification and record both in the Refined Prompt Brief.
-   - When `Gemini 4 Argon` is active (default), route exclusively through the host's native `image-generator` capability; **never** search for, probe, or silently switch to third-party image APIs or external models (`DALL-E`, `Flux`, `Midjourney`, etc.) unless the user explicitly chooses one.
-   - Map the user's chosen tier consistently: `Pro` → high-precision editorial brief (`Model="pro"` or highest host quality), `Balanced` → standard brief (`Model="inherit"`), `Fast` → lightweight rapid pass (`Model="flash"`).
+1. **Record the Confirmed Image Path & Tier in the Refined Prompt Brief & `design_spec.md`**:
+   - Explicitly record `AI Image Acquisition Path` as **`host-native`** (Option A), **`api`** (Option B1, with chosen backend/model), **`manual`** (Option B2, external studio prompt-pack), or **`none`**.
+   - **Option A (`host-native`)**: Route through the host's native `image-generator` capability (e.g. Google Antigravity's built-in image generator) without requiring external API keys. Map the chosen tier consistently: `Pro` → high-precision editorial brief (`Model="pro"` or highest host quality), `Balanced` → standard brief (`Model="inherit"`), `Fast` → lightweight rapid pass (`Model="flash"`).
+   - **Option B1 (`api`)**: Route through `python3 "${SKILL_DIR}/scripts/image_gen.py" --manifest <project>/images/image_prompts.json -o <project>/images/ [-b <backend>] [-m <model>]` using the user-selected provider among all 15 supported backends (never forcing Gemini).
+   - **Option B2 (`manual` / External Studio)**: Write `<project>/images/image_prompts.json` and render `<project>/images/image_prompts.md` via `python3 "${SKILL_DIR}/scripts/image_gen.py" --render-md <project>/images/image_prompts.json`. Hand the prompt pack (with filenames & aspect ratios) to the user for generation in **Google Flow (Nano Banana 2.1)**, **Midjourney**, **Jimeng**, **ComfyUI**, etc. Once the user places files in `<project>/images/`, run `python3 "${SKILL_DIR}/scripts/image_source.py" sync "<project_path>"` to verify readiness and mark completed items `Generated`.
 2. **Visual Preview & User Selection Gate (⛔ BLOCKING before SVG placement)**:
-   - Immediately after generating candidate images, **present them visually to the user first** (e.g., via an embedded preview gallery/artifact or direct image display, labeled clearly with slide number & role) and wait for the user to **select, keep, or request regeneration** of specific images.
+   - Regardless of whether images come from Option A (`host-native`) or Option B (`api` / `manual`), **present the candidate images visually to the user first** (labeled clearly with slide number & role) and wait for the user to **select, keep, or request regeneration/replacement** of specific images.
    - **Never** embed unreviewed generated images straight into slides without user confirmation (unless the user explicitly opted out).
    - Keep visual tone, lighting, and color temperature consistent across all selected images so they belong to the same locked visual world.
 

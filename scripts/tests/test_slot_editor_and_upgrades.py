@@ -255,16 +255,102 @@ class SlotEditorAndUpgradesTests(unittest.TestCase):
         gate_doc = skill_root / "references" / "prompt-refinement-gate.md"
         self.assertTrue(gate_doc.is_file())
         gate_text = gate_doc.read_text(encoding="utf-8")
-        self.assertIn("Gemini 4 Argon", gate_text)
+        # Must not force Gemini / mislabel Gemini 4 Argon as an image model.
+        self.assertNotIn("Gemini 4 Argon", gate_text)
+        self.assertIn("host-native", gate_text)
+        self.assertIn("scripts/image_source.py", gate_text)
+        self.assertIn("scripts/image_gen.py", gate_text)
         self.assertIn("Pro", gate_text)
         self.assertIn("Balanced", gate_text)
         self.assertIn("Fast", gate_text)
         self.assertIn("Visual Preview & User Selection Gate", gate_text)
         self.assertIn("humanizer-zh", gate_text)
         skill_md = (skill_root / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn("Gemini 4 Argon", skill_md)
         self.assertIn("references/prompt-refinement-gate.md", skill_md)
         self.assertIn("scripts/live_watch.py", skill_md)
-        self.assertIn("Gemini 4 Argon", skill_md)
+        self.assertIn("scripts/image_source.py", skill_md)
+
+    def test_image_source_detect_vendor_neutral_and_secret_safe(self) -> None:
+        from image_source import detect_available_sources
+
+        fake_secret = "sk-super-secret-value-do-not-leak"
+        report = detect_available_sources(
+            env_override={
+                "IMAGE_BACKEND": "openai",
+                "OPENAI_API_KEY": fake_secret,
+                "QWEN_API_KEY": "qwen-secret",
+                "BFL_API_KEY": "bfl-secret",
+            }
+        )
+        self.assertFalse(report["vendor_lock"])
+        self.assertNotIn(fake_secret, json.dumps(report))
+        api_info = report["modes"]["option_b_external"]["subpaths"]["api"]
+        self.assertEqual(api_info["explicit_image_backend"], "openai")
+        backends = {item["backend"] for item in api_info["configured_backends"]}
+        self.assertEqual(backends, {"openai", "qwen", "bfl"})
+        self.assertEqual(
+            report["modes"]["option_a_host_native"]["path_value"],
+            "host-native",
+        )
+        self.assertEqual(
+            report["modes"]["option_b_external"]["subpaths"]["manual"]["path_value"],
+            "manual",
+        )
+
+    def test_image_source_sync_external_studio_assets(self) -> None:
+        from image_source import sync_external_images
+
+        with tempfile.TemporaryDirectory() as tmp:
+            project_dir = Path(tmp) / "flow_demo"
+            images_dir = project_dir / "images"
+            images_dir.mkdir(parents=True)
+            manifest_path = images_dir / "image_prompts.json"
+            manifest_data = {
+                "project": "flow_demo",
+                "items": [
+                    {
+                        "filename": "01_cover.png",
+                        "purpose": "Cover hero",
+                        "aspect_ratio": "16:9",
+                        "prompt": "Minimalist ceramic vase on dark walnut desk",
+                        "status": "Pending",
+                    },
+                    {
+                        "filename": "02_detail.png",
+                        "purpose": "Macro glaze",
+                        "aspect_ratio": "4:3",
+                        "prompt": "Macro glaze crackle texture",
+                        "status": "Pending",
+                    },
+                ],
+            }
+            manifest_path.write_text(
+                json.dumps(manifest_data, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            # Simulate user saving a .jpg from Google Flow / Midjourney for a .png slot.
+            (images_dir / "01_cover.jpg").write_bytes(b"\xff\xd8\xff\xe0fake-jpeg")
+
+            first_sync = sync_external_images(project_dir)
+            self.assertFalse(first_sync["all_ready"])
+            self.assertEqual(first_sync["ready_count"], 1)
+            self.assertEqual(first_sync["missing_count"], 1)
+            self.assertEqual(first_sync["updated_count"], 1)
+            self.assertEqual(first_sync["missing"][0]["filename"], "02_detail.png")
+            self.assertTrue((images_dir / "image_prompts.md").is_file())
+
+            updated_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(updated_manifest["items"][0]["filename"], "01_cover.jpg")
+            self.assertEqual(updated_manifest["items"][0]["status"], "Generated")
+            self.assertEqual(updated_manifest["items"][1]["status"], "Pending")
+
+            # Drop second image and re-sync -> all_ready True.
+            (images_dir / "02_detail.png").write_bytes(b"\x89PNG\r\n\x1a\nfake-png")
+            second_sync = sync_external_images(project_dir)
+            self.assertTrue(second_sync["all_ready"])
+            self.assertEqual(second_sync["ready_count"], 2)
+            self.assertEqual(second_sync["missing_count"], 0)
 
 
 if __name__ == "__main__":
